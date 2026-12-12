@@ -1,0 +1,16 @@
+{
+  "name": "rayden-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio Rayden Logs / Rayden Viz — terminal monokrom, satu file HTML hasil build",
+  "scripts": {
+    "icons": "node scripts/gen-icons.mjs",
+    "build": "node build.mjs",
+    "build:dev": "node build.mjs --dev"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "simple-icons": "^15.0.0"
+  }
+}

@@ -1,0 +1,17 @@
+/* hero */
+/* Hero: banner, identitas, avatar, grid sosmed 2×3 */
+.hero{padding:32px 0 20px}
+.banner{width:100%;aspect-ratio:4.6/1;min-height:150px}
+.qt{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#dcdcdc;text-align:center;z-index:1;font-size:13px}
+.qt .q1{display:block;color:#b0b0b0}.qt .q2{font-size:16px}
+.id{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;margin-top:24px}
+.avatar{width:clamp(176px,17vw,208px);aspect-ratio:1}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.role{color:var(--mut)}.meta{color:var(--mut);font-size:12px}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.soc-grid{direction:rtl;display:grid;grid-template-rows:repeat(3,48px);grid-auto-flow:column;grid-auto-columns:48px;gap:8px;justify-self:end}
+.soc-grid[hidden]{display:none}
+.sb{direction:ltr;display:grid;place-items:center;border:1px solid var(--gbd);border-radius:10px;color:var(--mut);transition:.15s}
+.sb .ic{width:20px;height:20px}
+a.sb:hover{background:var(--inv);color:var(--on);border-color:var(--inv);transform:translateY(-2px)}
+.btn.gh{padding:6px 10px}.btn .ic{width:16px;height:16px}

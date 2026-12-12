@@ -1,0 +1,9 @@
+/* tokens */
+/* Token warna monokrom + token glass. Tema terang: html[data-theme="light"] */
+:root{--bg:#050505;--fg:#d4d4d4;--mut:#858585;--dim:#404040;--line:#1d1d1d;--cs:#0a0a0a;--inv:#d4d4d4;--on:#050505;
+--card:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(8,8,8,.5);
+--gbd:rgba(255,255,255,.12);--gsh:inset 0 1px 0 rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.28);
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f6f6f6;--fg:#141414;--mut:#666;--dim:#aaa;--line:#dcdcdc;--cs:#fff;--inv:#141414;--on:#f6f6f6;
+--card:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.2)),rgba(255,255,255,.3);
+--gbd:rgba(0,0,0,.09);--gsh:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(0,0,0,.08);color-scheme:light}
