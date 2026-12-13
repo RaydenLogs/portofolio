@@ -1,4 +1,3 @@
-/* glass */
-/* Efek glass untuk semua kartu */
-.card,.job,.tab,.chip,.pill,.sb{background:var(--card);border-color:var(--gbd);box-shadow:var(--gsh);-webkit-backdrop-filter:blur(3px) saturate(120%);backdrop-filter:blur(3px) saturate(120%)}
+/* Efek glass untuk kartu. */
+.card,.job,.tab,.chip,.pill,.sb,.seg{background:var(--card);border-color:var(--gbd);box-shadow:var(--gsh);-webkit-backdrop-filter:blur(3px) saturate(120%);backdrop-filter:blur(3px) saturate(120%)}
 .card .slot{background-color:transparent}

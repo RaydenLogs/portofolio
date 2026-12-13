@@ -1,152 +1,244 @@
 <!doctype html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rayden Logs — Portfolio</title>
-<meta name="claude:search" content="Website portfolio personal bergaya terminal monokrom untuk Rayden Logs (developer, skill utama) dan Rayden Viz (desainer grafis, skill pendukung). Dua bahasa (Indonesia dan English), tema gelap/terang dengan animasi gelombang, kartu efek glass, daftar bahasa pemrograman dan software, proyek, desain, tulisan, kontak, kursor kustom, background titik bergelombang, dan menu section Ctrl+K.">
-<script>try{var a=localStorage.getItem("th");if(a)document.documentElement.dataset.theme=a;var b=localStorage.getItem("lg");if(b)document.documentElement.lang=b}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<style>/*@css*/</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rayden Logs — Portfolio</title>
+  <meta name="claude:search"
+    content="Website portfolio personal bergaya terminal monokrom untuk Rayden Logs (developer, skill utama) dan Rayden Viz (desainer grafis, skill pendukung). Dua bahasa (Indonesia dan English), tema gelap/terang dengan animasi gelombang, kartu efek glass, daftar bahasa pemrograman dan software, proyek, desain, tulisan, kontak, kursor kustom, background titik bergelombang, dan menu section Ctrl+K.">
+  <script>try { var a = localStorage.getItem("th"); if (a) document.documentElement.dataset.theme = a; var b = localStorage.getItem("lg"); if (b) document.documentElement.lang = b } catch (e) { }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;800&family=Instrument+Serif:ital@1&display=swap"
+    rel="stylesheet">
+  <style>
+    /*@css*/
+  </style>
 </head>
+
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="waveFx" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence id="waveT" type="fractalNoise" baseFrequency=".007 .014" numOctaves="2" seed="3" result="n"/><feDisplacementMap id="waveD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<div class="cur-dot"></div><div class="cur-ring"></div>
-<canvas id="bg" aria-hidden="true"></canvas>
+  <div class="cur-dot"></div>
+  <div class="cur-ring"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
 
-<header><div class="wrap bar">
-  <div class="hl">
-    <div class="hid off" data-reveal>
-      <figure class="slot hav" id="hdrAv" aria-hidden="true"></figure>
-      <a class="sw gh" data-gh href="#" target="_blank" rel="noopener" aria-label="GitHub"></a>
+  <header>
+    <div class="wrap bar">
+      <div class="hl">
+        <div class="hid off" data-reveal>
+          <figure class="slot hav" id="hdrAv" aria-hidden="true"></figure>
+          <a class="sw gh" data-gh href="#" target="_blank" rel="noopener" aria-label="GitHub"></a>
+        </div>
+        <a href="#top" class="logo">~/rayden-logs<span class="blink">_</span></a>
+      </div>
+      <nav>
+        <a href="#" data-resume data-reveal id="resumeLink" class="rs off"><svg class="ico" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+            <path d="M14 3v5h5M9 13h6M9 17h6" />
+          </svg><span data-t="Resume||Resume"></span></a>
+        <a class="sw dn" id="donate" href="#" target="_blank" rel="noopener" aria-label="Donasi / Donate"><span
+            id="donateIc"></span><span class="dn-t" data-t="Donasi||Donate"></span></a>
+        <button class="sw" id="lg" aria-label="Bahasa / Language"><b data-l="id">ID</b>/<b data-l="en">EN</b></button>
+        <button class="sw" id="kbd" aria-label="Section" title="Ctrl + K"><svg class="ico ks" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg><span class="kt" data-t="Section||Section"></span></button>
+        <button class="sw" id="thm" aria-label="Tema / Theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <mask id="mm">
+              <rect width="24" height="24" fill="#fff" />
+              <circle class="mc" cx="12" cy="12" r="8" fill="#000" />
+            </mask>
+            <circle class="sc" cx="12" cy="12" r="5" fill="currentColor" mask="url(#mm)" />
+            <path class="rays"
+              d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+          </svg>
+        </button>
+      </nav>
     </div>
-    <a href="#top" class="logo">~/rayden-logs<span class="blink">_</span></a>
-  </div>
-  <nav>
-    <a href="#" data-resume data-reveal id="resumeLink" class="rs off"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span data-t="Resume||Resume"></span></a>
-    <a class="sw dn" id="donate" href="#" target="_blank" rel="noopener" aria-label="Donasi / Donate"><span id="donateIc"></span><span class="dn-t" data-t="Donasi||Donate"></span></a>
-    <button class="sw" id="lg" aria-label="Bahasa / Language"><b data-l="id">ID</b>/<b data-l="en">EN</b></button>
-    <button class="sw" id="kbd" aria-label="Section" title="Ctrl + K"><svg class="ico ks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="kt" data-t="Section||Section"></span></button>
-    <button class="sw" id="thm" aria-label="Tema / Theme">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><mask id="mm"><rect width="24" height="24" fill="#fff"/><circle class="mc" cx="12" cy="12" r="8" fill="#000"/></mask><circle class="sc" cx="12" cy="12" r="5" fill="currentColor" mask="url(#mm)"/><path class="rays" d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-    </button>
-  </nav>
-</div></header>
+  </header>
 
-<main id="top" class="wrap">
-<div class="hero">
-  <!-- ISI: taruh <img> atau <video autoplay muted loop playsinline> di dalam figure (lihat README) -->
-  <figure class="slot banner" data-label="banner.gif / .mp4 · 1600×350">
-    <figcaption class="qt"><span class="q1"></span><b class="q2"></b><i class="caret">▍</i></figcaption>
-  </figure>
-  <div class="id">
-    <figure class="slot avatar" data-label="foto / photo 1:1"></figure>
-    <div class="who">
-      <h1>Rayden Logs</h1>
-      <p class="role" data-t="Developer · Mahasiswa Informatika||Developer · Informatics Student"></p>
-      <p class="meta" data-t="Juga berkarya sebagai Rayden Viz, graphic designer||Also working as Rayden Viz, graphic designer"></p>
-      <p class="meta"><span data-t="Majene, Sulawesi Barat||Majene, West Sulawesi"></span> · <span id="clk">--:--</span> WITA</p>
-      <div class="btns">
-        <a class="btn pri" href="#kontak" data-t="Hubungi Saya||Contact Me"></a>
-        <a class="btn" href="#" data-resume><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span data-t="Lihat Resume||View Resume"></span></a>
-        <a class="btn gh" data-gh href="#" target="_blank" rel="noopener" aria-label="GitHub"></a>
+  <main id="top" class="wrap">
+    <div class="hero">
+      <!-- Banner: video dari BANNER_VIDEO (config.js). Gagal dimuat = animasi rain di canvas. -->
+      <figure class="slot banner" id="banner" data-label="banner">
+        <video id="bannerVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture
+          aria-hidden="true" tabindex="-1"></video>
+        <canvas id="bannerFx" aria-hidden="true" hidden></canvas>
+        <figcaption class="qt"><span class="q1"></span><b class="q2"></b><i class="caret">▍</i></figcaption>
+      </figure>
+      <div class="id">
+        <figure class="slot avatar" data-label="foto / photo 1:1"></figure>
+        <div class="who">
+          <h1>Muh Rayhan S</h1>
+          <p class="role"
+            data-t="Developer · Desainer Grafis · Mahasiswa Informatika||Developer · Graphic Designe · Informatics Student">
+          </p>
+          <p class="meta"
+            data-t="Dikenal sebagai Rayden Logs, Developer - Rayden Viz, Desainer Grafis||Known as Rayden Logs, Developer - Rayden Viz, Graphic Designer">
+          </p>
+          <p class="meta"><span data-t="Majene, Sulawesi Barat||Majene, West Sulawesi"></span> · <span
+              id="clk">--:--</span> WITA</p>
+          <div class="btns">
+            <a class="btn pri" href="#kontak" data-t="Hubungi Saya||Contact Me"></a>
+            <a class="btn" href="#" data-resume><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                <path d="M14 3v5h5M9 13h6M9 17h6" />
+              </svg><span data-t="Lihat Resume||View Resume"></span></a>
+            <a class="btn gh" data-gh href="#" target="_blank" rel="noopener" aria-label="GitHub"></a>
+          </div>
+        </div>
+        <div class="soc-grid" id="heroSocials" aria-label="Social media"></div>
       </div>
     </div>
-    <div class="soc-grid" id="heroSocials" aria-label="Social media"></div>
+
+    <section id="stack">
+      <h2><span data-t="Bahasa &amp; Software||Languages &amp; Software"></span><small
+          data-t="yang saya gunakan||what I use"></small></h2>
+      <div>
+        <p class="lbl" style="margin-top:0" data-t="bahasa pemrograman||programming languages"></p>
+        <div class="mini" id="s1"></div>
+        <p class="lbl" data-t="software &amp; framework||software &amp; frameworks"></p>
+        <div class="mini" id="s2"></div>
+        <p class="lbl" data-t="Creative Software||Creative Software"></p>
+        <div class="mini" id="s3"></div>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <h2 data-t="Sedikit Tentang Saya||A Little About Me"></h2>
+      <ul class="pts" id="about"></ul>
+    </section>
+
+    <section id="suka">
+      <h2><span data-t="Hal yang Saya Suka||Things I Love"></span><small
+          data-t="klik untuk membuka||click to open"></small></h2>
+      <div>
+        <div class="tabs" id="loves"></div>
+        <div id="lovep"></div>
+      </div>
+    </section>
+
+    <section id="jejak">
+      <h2 data-t="Tempat Saya Belajar &amp; Bekerja||Where I Learn &amp; Work"></h2>
+      <div id="jobs"></div>
+    </section>
+
+    <section id="skill">
+      <h2 data-t="Yang Saya Kuasai||What I Know"></h2>
+      <div>
+        <p class="lbl" style="margin-top:0" data-t="utama · Rayden Logs, developer||main · Rayden Logs, developer"></p>
+        <div class="chips" id="chips"></div>
+        <p class="lbl" data-t="pendukung · Rayden Viz, graphic designer||supporting · Rayden Viz, graphic designer"></p>
+        <div class="chips" id="chips2"></div>
+      </div>
+    </section>
+
+    <section id="proyek">
+      <h2><span data-t="Yang Sudah Saya Bangun||Things I’ve Built"></span><small
+          data-t="developer · Rayden Logs||developer · Rayden Logs"></small></h2>
+      <div>
+        <div class="grid" id="projects"></div>
+        <p style="margin-top:18px"><a class="more" href="#" data-t="lihat semua proyek ↗||view all projects ↗"></a></p>
+      </div>
+    </section>
+
+    <section id="model3d">
+      <h2><span data-t="Model 3D Buatan Saya||3D Models I’ve Made"></span><small
+          data-t="model 3D · Rayden Viz||3D models · Rayden Viz"></small></h2>
+      <div class="grid" id="models"></div>
+    </section>
+
+    <section id="desain">
+      <h2><span data-t="Desain Buatan Saya||Designs I’ve Made"></span><small
+          data-t="desain grafis · Rayden Viz||graphic design · Rayden Viz"></small></h2>
+      <div class="grid posts" id="designs"></div>
+    </section>
+
+    <section id="gratis">
+      <h2><span data-t="Gratis Digunakan Langsung||Free To Use"></span><small
+          data-t="template &amp; proyek open source||templates &amp; open-source projects"></small></h2>
+      <div class="grid" id="free"></div>
+    </section>
+
+    <section id="kontak">
+      <h2 data-t="Mari Ngobrol||Let’s Talk"></h2>
+      <div>
+        <p class="lbl" style="margin-top:0" data-t="email langsung||direct email"></p>
+        <div class="mail"><b id="mail"></b><button class="cp" id="copy" data-t="salin||copy"></button></div>
+
+        <p class="lbl" data-t="kirim pesan lewat||send a message via"></p>
+        <div class="seg" id="mode" role="radiogroup" data-mode="email" aria-label="Email / WhatsApp">
+          <button type="button" role="radio" aria-checked="true" data-mode="email" data-ripple><span
+              data-ic="mail"></span>Email</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="wa" data-ripple><span
+              data-ic="whatsapp"></span>WhatsApp</button>
+        </div>
+        <form class="msgform" id="msgForm" novalidate>
+          <label class="term"><span>$</span><input id="nm" data-p="nama kamu||your name" autocomplete="name"></label>
+          <label class="term area"><span>&gt;</span><textarea id="msg" rows="4"
+              data-p="tulis pesan…||write a message…"></textarea></label>
+          <div class="send-row">
+            <button class="btn pri send" id="send" type="submit" data-ripple><span data-ic="send"></span><span
+                data-t="Kirim||Send"></span></button>
+            <span class="hint" id="hint"></span>
+          </div>
+        </form>
+        <p class="lbl" data-t="pratinjau pesan||message preview"></p>
+        <pre class="pv" id="preview"></pre>
+        <p id="out"></p>
+
+        <p class="lbl" data-t="terhubung||connect"></p>
+        <div class="soc" id="soc"></div>
+      </div>
+    </section>
+
+    <section id="kata">
+      <h2 data-t="Kata yang Bertahan||Words That Stayed"></h2>
+      <div class="qs" id="qs">
+        <p></p>
+        <div class="dots"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fg">
+        <div>
+          <h4 data-t="Navigasi||Navigation"></h4><a href="#stack" data-t="Software||Software"></a><a href="#tentang"
+            data-t="Tentang||About"></a><a href="#jejak" data-t="Jejak||Journey"></a><a href="#proyek"
+            data-t="Proyek||Projects"></a><a href="#kontak" data-t="Kontak||Contact"></a>
+        </div>
+        <div>
+          <h4 data-t="Terhubung||Connect"></h4>
+          <div id="fsoc"></div>
+        </div>
+        <div>
+          <h4>Status</h4><a class="status" href="#kontak"><i class="live" aria-hidden="true"></i><span
+              data-t="terbuka untuk kolaborasi||open for collaboration"></span></a>
+        </div>
+      </div>
+      <div class="big">RAYDEN<span>LOGS</span></div>
+      <div class="legal"><span>© 2026 Rayden Logs · Rayden Viz.</span><span><a href="#" data-t="Lisensi||License"></a> ·
+          <a href="#" data-t="Privasi||Privacy"></a> · <a href="#" data-t="Ketentuan||Terms"></a></span></div>
+    </div>
+  </footer>
+
+  <div id="pal">
+    <div class="pb"><input id="pi" data-p="ketik perintah…||type a command…" autocomplete="off">
+      <ul id="pl"></ul>
+    </div>
   </div>
-</div>
+  <div id="toast"></div>
 
-<section id="stack">
-  <h2><span data-t="Bahasa &amp; Software||Languages &amp; Software"></span><small data-t="yang saya gunakan||what I use"></small></h2>
-  <div>
-    <p class="lbl" style="margin-top:0" data-t="bahasa pemrograman||programming languages"></p><div class="mini" id="s1"></div>
-    <p class="lbl" data-t="software &amp; framework||software &amp; frameworks"></p><div class="mini" id="s2"></div>
-    <p class="lbl" data-t="pendukung · Rayden Viz||supporting · Rayden Viz"></p><div class="mini" id="s3"></div>
-  </div>
-</section>
-
-<section id="tentang">
-  <h2 data-t="Sedikit Tentang Saya||A Little About Me"></h2>
-  <ul class="pts" id="about"></ul>
-</section>
-
-<section id="suka">
-  <h2><span data-t="Hal yang Saya Suka||Things I Love"></span><small data-t="klik untuk membuka||click to open"></small></h2>
-  <div><div class="tabs" id="loves"></div><div id="lovep"></div></div>
-</section>
-
-<section id="jejak">
-  <h2 data-t="Tempat Saya Belajar &amp; Bekerja||Where I Learn &amp; Work"></h2>
-  <div id="jobs"></div>
-</section>
-
-<section id="skill">
-  <h2 data-t="Yang Saya Kuasai||What I Know"></h2>
-  <div>
-    <p class="lbl" style="margin-top:0" data-t="utama · Rayden Logs, developer||main · Rayden Logs, developer"></p><div class="chips" id="chips"></div>
-    <p class="lbl" data-t="pendukung · Rayden Viz, graphic designer||supporting · Rayden Viz, graphic designer"></p><div class="chips" id="chips2"></div>
-  </div>
-</section>
-
-<section id="proyek">
-  <h2><span data-t="Yang Sudah Saya Bangun||Things I’ve Built"></span><small data-t="developer · Rayden Logs||developer · Rayden Logs"></small></h2>
-  <div><div class="grid" id="projects"></div><p style="margin-top:18px"><a class="more" href="#" data-t="lihat semua proyek ↗||view all projects ↗"></a></p></div>
-</section>
-
-<section id="model3d">
-  <h2><span data-t="Model 3D Buatan Saya||3D Models I’ve Made"></span><small data-t="model 3D · Rayden Viz||3D models · Rayden Viz"></small></h2>
-  <div class="grid" id="models"></div>
-</section>
-
-<section id="desain">
-  <h2><span data-t="Desain Buatan Saya||Designs I’ve Made"></span><small data-t="desain grafis · Rayden Viz||graphic design · Rayden Viz"></small></h2>
-  <div class="grid posts" id="designs"></div>
-</section>
-
-<section id="gratis">
-  <h2><span data-t="Gratis Digunakan Langsung||Free To Use"></span><small data-t="template &amp; proyek open source||templates &amp; open-source projects"></small></h2>
-  <div class="grid" id="free"></div>
-</section>
-
-<section id="tulisan">
-  <h2 data-t="Yang Saya Tulis||Things I’ve Written"></h2>
-  <div class="grid posts" id="posts"></div>
-</section>
-
-<section id="kontak">
-  <h2 data-t="Mari Ngobrol||Let’s Talk"></h2>
-  <div>
-    <p class="lbl" style="margin-top:0" data-t="email langsung||direct email"></p>
-    <div class="mail"><b id="mail"></b><button class="cp" id="copy" data-t="salin||copy"></button></div>
-    <p class="lbl" data-t="tinggalkan pesan, ketik nama lalu Enter||leave a message: type your name, then press Enter"></p>
-    <label class="term"><span>$</span><input id="nm" data-p="siapa nama kamu?||what’s your name?" autocomplete="off"></label>
-    <p id="out"></p>
-    <p class="lbl" data-t="terhubung||connect"></p>
-    <div class="soc" id="soc"></div>
-  </div>
-</section>
-
-<section id="kata">
-  <h2 data-t="Kata yang Bertahan||Words That Stayed"></h2>
-  <div class="qs" id="qs"><p></p><div class="dots"></div></div>
-</section>
-</main>
-
-<footer><div class="wrap">
-  <div class="fg">
-    <div><h4 data-t="Navigasi||Navigation"></h4><a href="#stack" data-t="Software||Software"></a><a href="#tentang" data-t="Tentang||About"></a><a href="#jejak" data-t="Jejak||Journey"></a><a href="#proyek" data-t="Proyek||Projects"></a><a href="#kontak" data-t="Kontak||Contact"></a></div>
-    <div><h4 data-t="Terhubung||Connect"></h4><div id="fsoc"></div></div>
-    <div><h4>Status</h4><a href="#kontak" data-t="● terbuka untuk kolaborasi||● open for collaboration"></a></div>
-  </div>
-  <div class="big">RAYDEN<span>LOGS</span></div>
-  <div class="legal"><span>© 2026 Rayden Logs · Rayden Viz.</span><span><a href="#" data-t="Lisensi||License"></a> · <a href="#" data-t="Privasi||Privacy"></a> · <a href="#" data-t="Ketentuan||Terms"></a></span></div>
-</div></footer>
-
-<div id="pal"><div class="pb"><input id="pi" data-p="ketik perintah…||type a command…" autocomplete="off"><ul id="pl"></ul></div></div>
-<div id="toast"></div>
-
-<script>/*@js*/</script>
+  <script>/*@js*/</script>
 </body>
+
 </html>

@@ -1,9 +1,9 @@
-/* effects */
+/* Efek: kursor, gelombang tema, kanvas background. */
 @property --r{syntax:"<length>";inherits:false;initial-value:0px}
-@keyframes wave{from{--r:0px;filter:blur(3px)}to{--r:var(--R,2400px);filter:blur(0)}}
+@keyframes wave{from{--r:0px}to{--r:var(--R,2400px)}}
 ::view-transition-old(root){animation:none;mix-blend-mode:normal;z-index:1}
-::view-transition-new(root){animation:wave .95s cubic-bezier(.45,0,.2,1) both;mix-blend-mode:normal;z-index:2;-webkit-mask-image:radial-gradient(circle at var(--tx,50%) var(--ty,0px),#000 calc(var(--r) - 100px),transparent var(--r));mask-image:radial-gradient(circle at var(--tx,50%) var(--ty,0px),#000 calc(var(--r) - 100px),transparent var(--r))}
-.ov{position:fixed;inset:0;z-index:90;pointer-events:none;animation:wave .95s cubic-bezier(.45,0,.2,1) both;-webkit-mask-image:radial-gradient(circle at var(--tx,50%) var(--ty,0px),#000 calc(var(--r) - 100px),transparent var(--r));mask-image:radial-gradient(circle at var(--tx,50%) var(--ty,0px),#000 calc(var(--r) - 100px),transparent var(--r))}
+::view-transition-new(root){animation:wave .95s cubic-bezier(.45,0,.2,1) both;mix-blend-mode:normal;z-index:2;-webkit-mask-image:radial-gradient(circle at var(--tx,50%) var(--ty,0px),#000 calc(var(--r) - 120px),transparent var(--r));mask-image:radial-gradient(circle at var(--tx,50%) var(--ty,0px),#000 calc(var(--r) - 120px),transparent var(--r))}
+.ov{position:fixed;inset:0;z-index:90;pointer-events:none;animation:wave .95s cubic-bezier(.45,0,.2,1) both;-webkit-mask-image:radial-gradient(circle at var(--tx,50%) var(--ty,0px),#000 calc(var(--r) - 120px),transparent var(--r));mask-image:radial-gradient(circle at var(--tx,50%) var(--ty,0px),#000 calc(var(--r) - 120px),transparent var(--r))}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .blink,.caret{animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:0}}
@@ -14,5 +14,7 @@
 .cc,.cc a,.cc button{cursor:none}
 .cur-ring.h{width:64px;height:64px;margin:-32px 0 0 -32px;background:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-/* Distorsi gelombang saat ganti tema (filter SVG #waveFx dianimasikan dari theme.js) */
-::view-transition-image-pair(root){filter:url(#waveFx)}
+/* Riak kecil saat klik pada elemen [data-ripple]. */
+[data-ripple]{position:relative;overflow:hidden}
+.rp{position:absolute;border-radius:50%;background:currentColor;opacity:.3;transform:translate(-50%,-50%) scale(0);pointer-events:none;animation:rp .55s ease-out forwards}
+@keyframes rp{to{transform:translate(-50%,-50%) scale(1);opacity:0}}

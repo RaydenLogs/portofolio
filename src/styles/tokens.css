@@ -1,5 +1,7 @@
-/* tokens */
-/* Token warna monokrom + token glass. Tema terang: html[data-theme="light"] */
+/*
+ * Token warna dan glass.
+ * Tema terang aktif lewat html[data-theme="light"].
+ */
 :root{--bg:#050505;--fg:#d4d4d4;--mut:#858585;--dim:#404040;--line:#1d1d1d;--cs:#0a0a0a;--inv:#d4d4d4;--on:#050505;
 --card:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(8,8,8,.5);
 --gbd:rgba(255,255,255,.12);--gsh:inset 0 1px 0 rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.28);

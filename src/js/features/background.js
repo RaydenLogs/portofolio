@@ -2,7 +2,7 @@ import { $, reduceMotion, finePointer } from "../lib/dom.js";
 import { pointer } from "../lib/pointer.js";
 import { onTheme } from "./theme.js";
 
-// Titik-titik bergelombang yang bereaksi pada kursor dan klik
+// Titik background bergelombang, bereaksi pada kursor dan klik.
 export function initBackground() {
   const cv = $("#bg"), cx = cv.getContext("2d"), G = 28, ripples = [];
   let W, H, rgb = "190,190,190";
@@ -13,7 +13,7 @@ export function initBackground() {
     for (let x = G / 2; x < W; x += G) for (let y = G / 2; y < H; y += G) cx.fillRect(x, y, 1.5, 1.5);
   };
   const fit = () => {
-    const dpr = devicePixelRatio || 1;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5); // DPR dibatasi agar ringan.
     W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -25,7 +25,9 @@ export function initBackground() {
   if (reduceMotion) return;
   addEventListener("click", (e) => ripples.push({ x: e.clientX, y: e.clientY, r: 0 }));
 
+  const root = document.documentElement;
   const frame = (tm) => {
+    if (root.classList.contains("vt")) { requestAnimationFrame(frame); return; } // Jeda saat transisi tema.
     const { x: mx, y: my } = pointer;
     cx.clearRect(0, 0, W, H);
     for (const q of ripples) q.r += 9;

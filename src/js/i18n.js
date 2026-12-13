@@ -1,6 +1,6 @@
 import { $, $$ } from "./lib/dom.js";
 
-// Format teks dua bahasa: "Indonesia||English"
+// Teks dua bahasa: "Indonesia||English".
 let lang = "id";
 const subs = [];
 

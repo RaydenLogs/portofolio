@@ -7,7 +7,7 @@ const setFinal = () => { token++; $(".q1").textContent = t(bannerLines[0]); $(".
 
 export const initBanner = () => onLang(setFinal);
 
-// Efek ketik sekali saat halaman dibuka
+// Efek ketik, dijalankan sekali saat halaman dibuka.
 export async function playBanner() {
   if (reduceMotion) return;
   const my = ++token, els = [$(".q1"), $(".q2")];

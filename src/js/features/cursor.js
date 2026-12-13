@@ -3,7 +3,7 @@ import { pointer } from "../lib/pointer.js";
 
 const HOVER = "a,button,.chip,.pill,.card,.job,.sb,input";
 
-// Kursor titik + cincin. Motion blur halus: cincin memanjang dan sedikit buram sesuai kecepatan
+// Kursor titik dan cincin. Cincin memanjang dan sedikit buram mengikuti kecepatan.
 export function initCursor() {
   if (!finePointer) return;
   document.documentElement.classList.add("cc");

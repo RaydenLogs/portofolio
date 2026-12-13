@@ -1,4 +1,4 @@
-/* layout */
+/* Kerangka halaman: wrapper, header, section, footer. */
 .wrap{width:min(1200px,100% - 128px);margin-inline:auto}
 header,main,footer{position:relative;z-index:1}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
@@ -21,3 +21,5 @@ footer{border-top:1px solid var(--line);padding:48px 0 28px}
 .big span{display:block;letter-spacing:-.02em;-webkit-text-stroke:3px var(--fg);-webkit-text-fill-color:transparent;color:transparent;paint-order:stroke fill;text-rendering:geometricPrecision}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:12px}
 .legal a:hover{color:var(--fg)}
+.fg a.status{display:flex;align-items:center;gap:8px}
+.live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18),0 0 10px rgba(34,197,94,.55);flex:none}

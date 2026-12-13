@@ -1,6 +1,6 @@
 import { finePointer } from "./dom.js";
 
-// Posisi pointer bersama (dipakai kursor dan background)
+// Posisi pointer bersama untuk kursor dan background.
 export const pointer = { x: -999, y: -999, target: null };
 
 export function initPointer() {

@@ -1,0 +1,14 @@
+import { $$ } from "../lib/dom.js";
+import { AVATAR_IMAGE } from "../config.js";
+
+// Memasang foto profil di hero dan header. Gagal dimuat = placeholder tetap tampil.
+export function initAvatar() {
+  if (!AVATAR_IMAGE) return;
+  $$(".avatar, #hdrAv").forEach((box) => {
+    const img = new Image();
+    img.alt = box.id === "hdrAv" ? "" : "Foto profil";
+    img.decoding = "async";
+    img.onload = () => box.append(img);
+    img.src = AVATAR_IMAGE;
+  });
+}

@@ -14,7 +14,6 @@ const commands = () => [
   ["Model 3D||3D Models", "#model3d", go("#model3d")],
   ["Desain||Designs", "#desain", go("#desain")],
   ["Gratis||Free To Use", "#gratis", go("#gratis")],
-  ["Tulisan||Writing", "#tulisan", go("#tulisan")],
   ["Kontak||Contact", "#kontak", go("#kontak")],
   ["Salin email||Copy email", "copy", copyMail],
   ["Ganti tema||Toggle theme", "theme", toggleTheme],

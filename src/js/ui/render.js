@@ -1,19 +1,31 @@
 import { $, $$ } from "../lib/dom.js";
 import { t } from "../i18n.js";
-import { about, loves, jobs, projects, models3d, designs, freebies, posts } from "../data/content.js";
+import { about, loves, jobs, projects, models3d, designs, freebies } from "../data/content.js";
 import { languages, software, design } from "../data/skills.js";
 import { heroSocials, contactSocials } from "../data/socials.js";
 import { hasLink } from "../lib/links.js";
 import { GITHUB_URL } from "../config.js";
 import { ic } from "./icons.js";
 
+const VIDEO = /\.(mp4|webm)$/i;
+
 const pill = (s) => `<span class="pill">${ic(s[1])}${s[0]}</span>`;
 const chip = (s) => `<div class="chip">${ic(s[1])}${s[0]}</div>`;
 const tags = (a) => `<div class="tags">${a.map((x) => `<span class="tag">${t(x)}</span>`).join("")}</div>`;
 const toolTags = (a) => `<div class="tags">${a.map((x) => `<span class="tag">${ic(x[1])}${x[0]}</span>`).join("")}</div>`;
-// Kartu karya dengan preview, judul, deskripsi, tag alat, dan tombol bebas teks
-const workCard = (p, free) => `<article class="card"><div class="top"><s></s><s></s><s></s>&nbsp;${p[3]}${free ? `<span class="free">${t("GRATIS||FREE")}</span>` : ""}</div>${media("preview 16:9")}<div class="bd"><h3>${t(p[0])}</h3><p>${t(p[1])}</p>${toolTags(p[2])}<div class="lk">${p[4].map((l) => `<a href="${l[1]}">${t(l[0])}</a>`).join("")}</div></div></article>`;
-const media = (label) => `<figure class="slot" data-label="${label}"></figure>`;
+
+// Preview kartu. Gambar atau video sesuai ekstensi, tanpa media = placeholder.
+const media = (src, label, alt) => {
+  if (!src) return `<figure class="slot" data-label="${label}"></figure>`;
+  const el = VIDEO.test(src)
+    ? `<video src="${src}" autoplay muted loop playsinline preload="metadata"></video>`
+    : `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`;
+  return `<figure class="slot" data-label="${label}">${el}</figure>`;
+};
+
+const workCard = (p, free) => `<article class="card"><div class="top"><s></s><s></s><s></s>&nbsp;${p.file}${free ? `<span class="free">${t("GRATIS||FREE")}</span>` : ""}</div>${media(p.media, "preview 16:9", t(p.title))}<div class="bd"><h3>${t(p.title)}</h3><p>${t(p.desc)}</p>${toolTags(p.tools)}<div class="lk">${p.links.map((l) => `<a href="${l[1]}">${t(l[0])}</a>`).join("")}</div></div></article>`;
+
+const linkCard = (p, tagHtml) => `<a class="card" href="${p.href}">${media(p.media, "cover 16:9", t(p.title))}<div class="bd"><h3>${t(p.title)}</h3><p>${t(p.desc)}</p>${tagHtml}</div></a>`;
 
 export function render() {
   $("#s1").innerHTML = languages.map(pill).join("");
@@ -34,22 +46,25 @@ export function render() {
     panel.classList.add("open");
   }));
 
-  $("#jobs").innerHTML = jobs.map((j) => `<div class="job"><button aria-expanded="false"><span class="t">${t(j[0])} <span>/ ${j[1]}</span></span><span class="d">${t(j[2])}</span></button><div class="panel"><div><div class="in"><ul class="pts">${j[3].map((x) => `<li>${t(x)}</li>`).join("")}</ul>${tags(j[4])}</div></div></div></div>`).join("");
+  $("#jobs").innerHTML = jobs.map((j) => `<div class="job"><button aria-expanded="false"><span class="t">${t(j.role)} <span>/ ${j.place}</span></span><span class="d">${t(j.period)}</span></button><div class="panel"><div><div class="in"><ul class="pts">${j.points.map((x) => `<li>${t(x)}</li>`).join("")}</ul>${tags(j.tags)}</div></div></div></div>`).join("");
   $$(".job>button").forEach((b) => (b.onclick = () => b.setAttribute("aria-expanded", b.nextElementSibling.classList.toggle("open"))));
 
   $("#projects").innerHTML = projects.map((p) => workCard(p)).join("");
   $("#models").innerHTML = models3d.map((p) => workCard(p)).join("");
   $("#free").innerHTML = freebies.map((p) => workCard(p, true)).join("");
+  $("#designs").innerHTML = designs.map((p) => linkCard(p, toolTags(p.tools))).join("");
   $("#donateIc").innerHTML = ic("trakteer");
-  $("#designs").innerHTML = designs.map((p) => `<a class="card" href="#">${media("desain / design 16:9")}<div class="bd"><h3>${t(p[0])}</h3><p>${t(p[1])}</p>${toolTags(p[2])}</div></a>`).join("");
-  $("#posts").innerHTML = posts.map((p) => `<a class="card" href="#">${media("cover 16:9")}<div class="bd"><h3>${t(p[0])}</h3><p>${t(p[1])}</p>${tags(p[2])}</div></a>`).join("");
 
-  // Hanya sosmed yang punya link. Jika tidak ada satu pun, seluruh grid disembunyikan
+  // Media yang gagal dimuat dihapus agar placeholder tampil lagi.
+  $$(".card .slot > :is(img,video)").forEach((el) => el.addEventListener("error", () => el.remove(), { once: true }));
+
+  // Hanya sosmed dengan link yang tampil. Semua kosong = grid disembunyikan.
   const live = heroSocials.filter((s) => hasLink(s.href));
   const grid = $("#heroSocials");
   grid.hidden = live.length === 0;
   grid.innerHTML = live.map((s) => `<a class="sb" href="${s.href}" target="_blank" rel="noopener" aria-label="${s.name}" title="${s.name}">${ic(s.icon)}</a>`).join("");
   $$("[data-gh]").forEach((a) => { a.innerHTML = ic("github"); a.href = GITHUB_URL; });
+  $$("[data-ic]").forEach((el) => { el.innerHTML = ic(el.dataset.ic); });
   $("#soc").innerHTML = contactSocials.map((s) => `<a href="${s.href}">${s.name}</a>`).join("");
   $("#fsoc").innerHTML = contactSocials.slice(0, 4).map((s) => `<a href="${s.href}">${s.name}</a>`).join("");
 }
