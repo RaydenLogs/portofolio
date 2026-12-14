@@ -4,7 +4,7 @@ import { about, loves, jobs, projects, models3d, designs, freebies } from "../da
 import { languages, software, design } from "../data/skills.js";
 import { heroSocials, contactSocials } from "../data/socials.js";
 import { hasLink } from "../lib/links.js";
-import { GITHUB_URL } from "../config.js";
+import { GITHUB_URL, TRAKTEER_URL } from "../config.js";
 import { ic } from "./icons.js";
 
 const VIDEO = /\.(mp4|webm)$/i;
@@ -56,6 +56,11 @@ export function render() {
   $("#free").innerHTML = freebies.map((p) => workCard(p, true)).join("");
   $("#designs").innerHTML = designs.map((p) => linkCard(p, toolTags(p.tools))).join("");
   $("#donateIc").innerHTML = ic("trakteer");
+  const donate = $("#donate");
+  if (donate) {
+    donate.hidden = !hasLink(TRAKTEER_URL);
+    if (hasLink(TRAKTEER_URL)) donate.href = TRAKTEER_URL;
+  }
 
   // Media yang gagal dimuat dihapus agar placeholder tampil lagi.
   $$(".card .slot > :is(img,video)").forEach((el) => el.addEventListener("error", () => el.remove(), { once: true }));
