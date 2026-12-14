@@ -12,7 +12,3 @@ Website dapat dibuka langsung dari domain atau melalui URL GitHub Pages. Setelah
 ## Tentang website
 
 Website ini menggunakan tampilan bergaya terminal monokrom dengan dukungan bahasa Indonesia dan English, tema terang gelap, animasi banner, latar bergerak, dan kartu proyek.
-
-## Dokumen pengembangan
-
-Dokumentasi teknis hasil pemindahan README lama tersedia di [DOKUMENTASI.md](DOKUMENTASI.md).
