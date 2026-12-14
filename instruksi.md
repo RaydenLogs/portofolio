@@ -48,11 +48,11 @@ desc: "Aplikasi kasir mobile.||Mobile POS app."
 
 Foto tampil di hero dan di header setelah halaman discroll.
 
-### Banner video
+### Banner gambar atau video
 
-1. Simpan sebagai `assets/banner/banner.mp4`. Ukuran 1920×1080 boleh.
-2. Jalur diatur di `BANNER_VIDEO` pada `config.js`.
-3. Video di-crop otomatis dari tengah dan mengikuti ukuran banner saat layar berubah.
+1. Simpan sebagai `assets/banner/banner.gif`, `banner.mp4`, atau format gambar lain yang didukung.
+2. Jalur diatur di `BANNER_MEDIA` pada `config.js`.
+3. Media di-crop otomatis dari tengah dan mengikuti ukuran banner saat layar berubah.
 4. Geser titik crop lewat `--banner-pos` di `index.html`:
 
 ```html
@@ -61,8 +61,8 @@ Foto tampil di hero dan di header setelah halaman discroll.
 
 Nilai pertama = horizontal, nilai kedua = vertikal (0% atas, 100% bawah).
 
-5. Video gagal dimuat (file tidak ada, format tidak didukung, atau lebih dari 6 detik tanpa data) = banner menampilkan animasi rain.
-6. Kosongkan `BANNER_VIDEO` untuk selalu memakai animasi rain.
+5. Media gagal dimuat (file tidak ada, format tidak didukung, atau lebih dari 6 detik tanpa data) = banner menampilkan animasi rain.
+6. Kosongkan `BANNER_MEDIA` untuk selalu memakai animasi rain.
 
 Kompres video sebelum dipakai:
 
@@ -291,7 +291,7 @@ Situs diperbarui otomatis setelah workflow di tab Actions selesai.
 | Gejala                                | Penyebab dan solusi                                                                     |
 | ------------------------------------- | --------------------------------------------------------------------------------------- |
 | Gambar kartu tidak tampil             | Nama atau jalur tidak sama persis (huruf besar/kecil). Cek `media` dan nama file.       |
-| Banner menampilkan animasi rain       | Video tidak ditemukan atau formatnya tidak didukung. Pakai MP4 H.264 di `assets/banner/banner.mp4`. |
+| Banner menampilkan animasi rain       | Media tidak ditemukan atau formatnya tidak didukung. Atur `BANNER_MEDIA` ke GIF atau MP4 yang tersedia. |
 | Perubahan tidak muncul                | Jalankan `npm run build` lagi, lalu muat ulang halaman.                                 |
 | Kirim di mode WhatsApp tidak membuka chat | `WHATSAPP_NUMBER` kosong atau terlalu pendek. Isi nomor lengkap di `config.js`.    |
 | Tombol sosmed hero tidak tampil       | `href` masih kosong atau `"#"`. Isi dengan link lengkap.                                |

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rayden Logs — Portfolio</title>
   <meta name="claude:search"
-    content="Website portfolio personal bergaya terminal monokrom untuk Rayden Logs (developer, skill utama) dan Rayden Viz (desainer grafis, skill pendukung). Dua bahasa (Indonesia dan English), tema gelap/terang dengan animasi gelombang, kartu efek glass, daftar bahasa pemrograman dan software, proyek, desain, tulisan, kontak, kursor kustom, background titik bergelombang, dan menu section Ctrl+K.">
+    content="Website portfolio personal bergaya terminal monokrom untuk Rayden Logs (developer) dan Rayden Viz (desainer grafis). Dua bahasa (Indonesia dan English), tema gelap/terang dengan animasi gelombang, kartu efek glass, daftar bahasa pemrograman dan software, proyek, desain, tulisan, kontak, kursor kustom, background titik bergelombang, dan menu section Ctrl+K.">
   <script>try { var a = localStorage.getItem("th"); if (a) document.documentElement.dataset.theme = a; var b = localStorage.getItem("lg"); if (b) document.documentElement.lang = b } catch (e) { }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,8 +65,9 @@
 
   <main id="top" class="wrap">
     <div class="hero">
-      <!-- Banner: video dari BANNER_VIDEO (config.js). Gagal dimuat = animasi rain di canvas. -->
+      <!-- Banner: media dari BANNER_MEDIA (config.js). Gagal dimuat = animasi rain di canvas. -->
       <figure class="slot banner" id="banner" data-label="banner">
+        <img id="bannerImage" alt="" aria-hidden="true" hidden>
         <video id="bannerVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture
           aria-hidden="true" tabindex="-1"></video>
         <canvas id="bannerFx" aria-hidden="true" hidden></canvas>
@@ -98,19 +99,6 @@
       </div>
     </div>
 
-    <section id="stack">
-      <h2><span data-t="Bahasa &amp; Software||Languages &amp; Software"></span><small
-          data-t="yang saya gunakan||what I use"></small></h2>
-      <div>
-        <p class="lbl" style="margin-top:0" data-t="bahasa pemrograman||programming languages"></p>
-        <div class="mini" id="s1"></div>
-        <p class="lbl" data-t="software &amp; framework||software &amp; frameworks"></p>
-        <div class="mini" id="s2"></div>
-        <p class="lbl" data-t="Creative Software||Creative Software"></p>
-        <div class="mini" id="s3"></div>
-      </div>
-    </section>
-
     <section id="tentang">
       <h2 data-t="Sedikit Tentang Saya||A Little About Me"></h2>
       <ul class="pts" id="about"></ul>
@@ -130,13 +118,16 @@
       <div id="jobs"></div>
     </section>
 
-    <section id="skill">
-      <h2 data-t="Yang Saya Kuasai||What I Know"></h2>
+    <section id="stack">
+      <h2><span data-t="Bahasa &amp; Software||Languages &amp; Software"></span><small
+          data-t="yang saya gunakan||what I use"></small></h2>
       <div>
-        <p class="lbl" style="margin-top:0" data-t="utama · Rayden Logs, developer||main · Rayden Logs, developer"></p>
-        <div class="chips" id="chips"></div>
-        <p class="lbl" data-t="pendukung · Rayden Viz, graphic designer||supporting · Rayden Viz, graphic designer"></p>
-        <div class="chips" id="chips2"></div>
+        <p class="lbl" style="margin-top:0" data-t="bahasa pemrograman||programming languages"></p>
+        <div class="mini" id="s1"></div>
+        <p class="lbl" data-t="software &amp; framework||software &amp; frameworks"></p>
+        <div class="mini" id="s2"></div>
+        <p class="lbl" data-t="Creative Software||Creative Software"></p>
+        <div class="mini" id="s3"></div>
       </div>
     </section>
 
@@ -194,7 +185,7 @@
         <pre class="pv" id="preview"></pre>
         <p id="out"></p>
 
-        <p class="lbl" data-t="terhubung||connect"></p>
+        <p class="lbl soc-label" data-t="terhubung||connect"></p>
         <div class="soc" id="soc"></div>
       </div>
     </section>

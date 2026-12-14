@@ -5,7 +5,8 @@
  * Video banner di-crop otomatis (cover).
  * Titik fokus crop: ubah --banner-pos, mis. 50% 30%.
  */
-.banner video{object-position:var(--banner-pos,50% 50%)}
+.banner img,.banner video{object-position:var(--banner-pos,50% 50%);z-index:0}
+.banner img[hidden]{display:none}
 .banner video.off{display:none}
 .banner canvas{position:absolute;inset:0;width:100%;height:100%}
 .banner canvas[hidden]{display:none}

@@ -3,7 +3,6 @@
 .wrap{width:calc(100% - 64px)}
 section{grid-template-columns:1fr;gap:20px;padding:44px 0}
 .posts{grid-template-columns:repeat(2,1fr)}
-.chips{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .banner{aspect-ratio:3.6/1;min-height:140px}
 .id{gap:22px}
 .avatar{width:176px}
@@ -27,8 +26,10 @@ section{padding:36px 0;gap:16px}
 .avatar{width:112px}
 .soc-grid{direction:ltr;grid-template-rows:44px;grid-auto-columns:44px;justify-self:start}
 .sb{height:44px}
-.job>button{flex-wrap:wrap;gap:4px 16px}
-.chip{padding:9px 12px;gap:10px;font-size:13px}
+.job>button{grid-template-columns:36px minmax(0,1fr) 20px;gap:10px;padding:14px 12px}
+.job-mark{width:36px;height:36px}
+.job .t{font-size:14px}
+.job-meta{flex-wrap:wrap;gap:4px 12px}
 .big{margin:32px 0 20px}
 .seg{display:grid;width:100%}
 .legal{flex-direction:column;gap:6px}

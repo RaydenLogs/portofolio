@@ -1,4 +1,4 @@
-/* Komponen: tombol, tab, kartu, chip, form, palette, toast. */
+/* Komponen: tombol, tab, kartu, form, palette, toast. */
 .sw{height:30px;border:1px solid var(--line);border-radius:4px;color:var(--mut);font-size:12px;padding:0 10px;display:inline-flex;align-items:center;gap:3px;transition:.15s}
 .sw:hover{color:var(--fg);border-color:var(--dim)}
 .ico{width:16px;height:16px;flex:none}.ks{display:none}.rs{display:inline-flex;align-items:center;gap:6px}
@@ -34,19 +34,23 @@ ul.pts b{color:var(--fg)}
 .panel.open{grid-template-rows:1fr}
 .panel>div{overflow:hidden}
 .panel .in{padding-top:16px}
-.job{border:1px solid var(--line);background:var(--card);border-radius:6px;margin-bottom:10px}
-.job>button{width:100%;display:flex;justify-content:space-between;gap:16px;text-align:left;padding:14px 18px}
+.job{position:relative;border:1px solid var(--line);background:var(--card);border-radius:7px;margin-bottom:12px;overflow:hidden}
+.job>button{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 24px;align-items:start;gap:14px;text-align:left;padding:18px 18px 16px}
 .job:hover{border-color:var(--dim)}
-.job .t{font-weight:500}.job .t span,.job .d{color:var(--mut);font-weight:400;font-size:12px}
+.job-mark{width:44px;height:44px;display:grid;place-items:center;border-right:1px solid var(--line);color:var(--mut);font-size:11px;align-self:stretch}
+.job-mark .job-code{font-size:11px}
+.job-mark .job-svg{width:22px;height:22px;fill:currentColor}
+.job-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.job .t{font-size:16px;font-weight:700}.job .t span{color:var(--mut);font-weight:500}
+.job-meta{display:flex;align-items:center;gap:20px;color:var(--mut);font-size:12px}
+.job-meta .d{position:relative;padding-left:12px}.job-meta .d::before{content:"·";position:absolute;left:0}
+.job-chevron{color:var(--mut);font-style:normal;font-size:16px;line-height:1;margin-top:5px;text-align:right;transition:transform .2s}
+.job>button[aria-expanded="true"] .job-chevron{transform:rotate(180deg)}
 .job .in{padding:0 18px 16px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:4px;padding:1px 9px;font-size:11px;color:var(--mut)}
 .ic{width:14px;height:14px;flex:none;object-fit:contain}
 .ph{border:1px dashed var(--dim);border-radius:3px}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.chip{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);padding:10px 14px;border-radius:6px;transition:.15s}
-.chip .ic{width:26px;height:26px}
-.chip:hover{border-color:var(--fg);transform:translateY(-2px)}
 .mini{display:flex;flex-wrap:wrap;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:6px;transition:.15s}
 .pill .ic{width:18px;height:18px}
@@ -73,9 +77,11 @@ ul.pts b{color:var(--fg)}
 .term input{flex:1;background:none;border:0;outline:0;min-width:0}
 .term span{color:var(--mut)}
 #out{color:var(--mut);font-size:12px;min-height:22px;margin-top:8px}
-.soc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;max-width:620px}
-.soc a{color:var(--mut)}.soc a:hover{color:var(--fg)}
-.soc a::before{content:"↗ "}
+.soc-label{letter-spacing:.18em;text-transform:uppercase}
+.soc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px;max-width:720px}
+.soc a{display:flex;align-items:center;gap:10px;color:var(--mut);padding:5px 0}.soc a:hover{color:var(--fg)}
+.soc a .ic{width:18px;height:18px}
+.soc a i{margin-left:4px;font-style:normal;font-size:11px;color:var(--mut)}
 .qs{text-align:center;padding:12px 0}
 .qs p{font:italic 400 clamp(20px,2.6vw,30px)/1.4 "Instrument Serif",Georgia,serif;transition:opacity .3s}
 .qs p b{display:block;font-weight:400;color:var(--fg)}

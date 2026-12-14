@@ -41,6 +41,7 @@ export const jobs = [
   {
     role: "Roblox Developer",
     place: "JosJis Studio, Gameform Studio (Community)",
+    type: "Pengembangan Komunitas||Community Development",
     period: "2025 – sekarang||2025 – present",
     points: [
       "Mengerjakan desain map (3D model), Gui, Animasi sederhana, dan scripting di Roblox Studio.||Working on map designs (3D models), GUIs, simple animations, and scripting in Roblox Studio.",
@@ -50,6 +51,7 @@ export const jobs = [
   {
     role: "Graphic Designer",
     place: "Rayden Viz - Instagram",
+    type: "Desainer Grafis||Graphic Designer",
     period: "2025 - sekarang||2025 - present",
     points: [
       "Mengerjakan desain grafis seperti logo, banner, backgorund,dll. saya juga mengerjakan UI/UX, termasuk desain aplikasi di Figma.||Working on graphic designs such as logos, banners, backgrounds, etc. I also work on UI/UX, including application design in Figma.",
@@ -59,7 +61,8 @@ export const jobs = [
   {
     role: "Video Editing",
     place: "Rayden Viz - Hobby",
-    period: "sekarang||resent",
+    type: "Hobi||Hobby",
+    period: "Sekarang||Present",
     points: [
       "Saya belajar klipping video di Premiere Pro dan belajar motion graphic di After Effects.||I am learning video editing in Premiere Pro and motion graphics in After Effects.",
     ],
@@ -68,6 +71,7 @@ export const jobs = [
   {
     role: "Mahasiswa Informatika||Informatics Student",
     place: "Universitas Sulawesi Barat",
+    type: "Pendidikan||Education",
     period: "2025 – sekarang||2025 – present",
     points: [
       "Fakultas Teknik, Majene. Mengambil Pemrograman Web, Pemrograman Berbasis Objek, Pemrograman Mobile, dll.||Faculty of Engineering, Majene. Taking Web Programming, Object Oriented Programming, Mobile Programming, etc.",

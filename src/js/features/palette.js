@@ -9,7 +9,6 @@ const commands = () => [
   ["Bahasa & Software||Languages & Software", "#stack", go("#stack")],
   ["Tentang||About", "#tentang", go("#tentang")],
   ["Jejak||Journey", "#jejak", go("#jejak")],
-  ["Skill||Skills", "#skill", go("#skill")],
   ["Proyek||Projects", "#proyek", go("#proyek")],
   ["Model 3D||3D Models", "#model3d", go("#model3d")],
   ["Desain||Designs", "#desain", go("#desain")],

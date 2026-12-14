@@ -22,16 +22,16 @@ Jalur ditulis relatif dari `index.html`, contoh: `assets/projects/ngobrol.jpg`.
 
 | Folder      | Isi                         | Nama file                | Format dan ukuran                                  |
 | ----------- | --------------------------- | ------------------------ | -------------------------------------------------- |
-| `banner/`   | video banner hero           | `banner.mp4`             | MP4 H.264, tanpa audio, maks 8 MB                  |
+| `banner/`   | media banner hero           | `banner.gif` / `banner.mp4` | GIF, JPG, PNG, WebP, atau MP4 H.264                 |
 | `avatar/`   | foto profil                 | `avatar.jpg`             | rasio 1:1, minimal 600×600, maks 200 KB            |
 | `projects/` | preview kartu Developer     | `<judul>.jpg`            | rasio 16:9, 1280×720, maks 300 KB                  |
 | `models/`   | preview kartu Model 3D      | `<judul>.jpg`            | sama seperti `projects/`                           |
 | `designs/`  | preview kartu Desain        | `<judul>.jpg`            | sama seperti `projects/`                           |
 | `free/`     | preview kartu Gratis        | `<judul>.jpg`            | sama seperti `projects/`                           |
 
-## Banner video
+## Banner gambar atau video
 
-- Ukuran sumber bebas, mis. 1920×1080. Video di-crop otomatis dari tengah mengikuti ukuran banner.
+- Ukuran sumber bebas, mis. 1920×1080. Media di-crop otomatis dari tengah mengikuti ukuran banner.
 - Titik crop diubah lewat `--banner-pos` (lihat `instruksi.md`).
 - Video gagal dimuat = banner menampilkan animasi rain.
 - Kompres sebelum dipakai:
