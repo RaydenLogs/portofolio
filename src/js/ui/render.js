@@ -48,8 +48,18 @@ export function render() {
     panel.classList.add("open");
   }));
 
-  $("#jobs").innerHTML = jobs.map((j) => `<article class="job"><button aria-expanded="false"><span class="job-mark" aria-hidden="true">${jobMark(j.role)}</span><span class="job-main"><span class="t">${t(j.role)} <span>/ ${j.place}</span></span><span class="job-meta"><span>${t(j.type || "Pengalaman||Experience")}</span><span class="d">${t(j.period)}</span></span></span><i class="job-chevron" aria-hidden="true">⌄</i></button><div class="panel"><div><div class="in"><ul class="pts">${j.points.map((x) => `<li>${t(x)}</li>`).join("")}</ul>${tags(j.tags)}</div></div></div></article>`).join("");
-  $$(".job>button").forEach((b) => (b.onclick = () => b.setAttribute("aria-expanded", b.nextElementSibling.classList.toggle("open"))));
+  const chevron = `<svg class="job-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
+  $("#jobs").innerHTML = jobs.length
+    ? jobs.map((j) => {
+        const hasTags = Array.isArray(j.tags) && j.tags.length > 0;
+        const hasPoints = Array.isArray(j.points) && j.points.length > 0;
+        return `<article class="job"><div class="job-rail" aria-hidden="true"><span class="job-mark">${jobMark(j.role)}</span>${hasTags ? `<span class="job-line"></span>` : ""}</div><div class="job-card"><button type="button" aria-expanded="false"${hasPoints ? "" : " disabled"}><span class="job-main"><span class="t">${t(j.role)} <span>/ ${j.place}</span></span><span class="job-meta"><span>${t(j.type || "Pengalaman||Experience")}</span><span class="d">${t(j.period)}</span></span></span>${hasPoints ? chevron : ""}</button>${hasPoints ? `<div class="panel"><div><div class="in"><ul class="pts">${j.points.map((x) => `<li>${t(x)}</li>`).join("")}</ul></div></div></div>` : ""}</div>${hasTags ? `<span class="job-elbow" aria-hidden="true"></span>${tags(j.tags)}` : ""}</article>`;
+      }).join("")
+    : `<p class="hint">${t("Belum ada jejak yang ditampilkan.||No journey entries yet.")}</p>`;
+  $$(".job-card > button").forEach((b) => {
+    const panel = b.nextElementSibling;
+    if (panel) b.onclick = () => b.setAttribute("aria-expanded", String(panel.classList.toggle("open")));
+  });
 
   $("#projects").innerHTML = projects.map((p) => workCard(p)).join("");
   $("#models").innerHTML = models3d.map((p) => workCard(p)).join("");

@@ -1,0 +1,89 @@
+/* Halaman dokumen: Resume, Lisensi, Privasi, dan Ketentuan Layanan. */
+body.subpage section{display:block;padding:0;border-top:0}
+.crumb{display:flex;align-items:center;gap:8px;padding:18px 0;font-size:12px;color:var(--mut)}
+.crumb a{transition:color .15s}
+.crumb a:hover{color:var(--fg)}
+.crumb span[aria-current="page"]{color:var(--fg)}
+.hatch{height:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(128,128,128,.07) 9px 10px)}
+.page-head{padding:36px 0 28px;border-bottom:1px solid var(--line)}
+.page-head h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.page-head h1::before{content:"❯ ";color:var(--mut);font-weight:500}
+.page-meta{margin-top:10px;font-size:12px;color:var(--mut)}
+.page-meta::before{content:"// "}
+.page-lead{margin-top:14px;max-width:68ch;color:var(--mut);font-size:14px;line-height:1.75}
+.page-lead a,.prose-sec a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.page-lead a:hover,.prose-sec a:hover{opacity:.8}
+.page-body{padding:36px 0 72px}
+
+/* Tampilan dokumen untuk /resume. */
+.doc-viewer{border:1px solid var(--gbd);background:var(--card);border-radius:8px;overflow:hidden}
+.doc-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--fg) 3%,transparent)}
+.doc-file{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--fg);min-width:0}
+.doc-file .ico{width:15px;height:15px;color:var(--mut)}
+.doc-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.doc-actions .btn{min-height:36px}
+.doc-frame{padding:22px;background:color-mix(in srgb,var(--bg) 75%,transparent)}
+.resume-sheet{max-width:860px;margin-inline:auto;background:var(--cs);border:1px solid var(--line);border-radius:6px;padding:34px 36px;display:grid;gap:26px}
+.resume-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.resume-name{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--fg)}
+.resume-sub{margin-top:4px;font-size:12px;color:var(--mut)}
+.resume-links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut)}
+.resume-links a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.resume-block{display:grid;gap:12px}
+.resume-block h2{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.resume-block h2::before{content:none}
+.resume-copy{color:var(--mut);font-size:13px;line-height:1.75;max-width:78ch}
+.resume-skills{display:grid;gap:8px}
+.resume-skill-row{display:grid;grid-template-columns:190px 1fr;gap:8px 16px;font-size:12px}
+.resume-skill-row strong{color:var(--fg);font-weight:700}
+.resume-skill-row span{color:var(--mut)}
+.resume-items{display:grid;gap:16px}
+.resume-item{display:grid;gap:6px}
+.resume-item-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.resume-item-head strong{font-size:14px;font-weight:700;color:var(--fg)}
+.resume-item-head strong span{font-weight:400;color:var(--mut)}
+.resume-item-head time{font-size:12px;color:var(--mut)}
+.resume-item-type{font-size:11px;color:var(--mut)}
+.resume-item .pts{gap:6px}
+.resume-item .pts li{font-size:13px}
+.resume-tags{font-size:11px;color:var(--mut)}
+
+/* Halaman teks hukum & lisensi. */
+.legal-wrap{max-width:68ch}
+.legal-sep{border:0;border-top:1px solid var(--line);margin:28px 0}
+.legal-card{border:1px solid var(--gbd);background:var(--card);border-radius:8px;padding:24px 26px;display:grid;gap:14px;margin-bottom:28px}
+.legal-card h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.legal-card h2::before{content:none}
+.legal-copy{font-size:12px;color:var(--fg)}
+.legal-card p{font-size:13px;line-height:1.75;color:var(--mut)}
+.code-pill{display:inline-block;padding:1px 6px;border:1px solid var(--gbd);border-radius:4px;background:var(--cs);color:var(--fg);font-size:12px}
+.prose-stack{display:grid;gap:30px}
+.prose-sec{display:grid;gap:10px}
+.prose-sec h2{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--fg)}
+.prose-sec h2::before{content:none}
+.prose-sec p{color:var(--mut);font-size:13.5px;line-height:1.8}
+.legal-note{margin-top:24px;color:var(--mut);font-size:13px;line-height:1.75}
+
+@media(max-width:700px){
+  .page-head{padding:26px 0 22px}
+  .page-body{padding:26px 0 56px}
+  .doc-frame{padding:12px}
+  .resume-sheet{padding:20px 18px;gap:20px}
+  .resume-skill-row{grid-template-columns:1fr;gap:2px}
+  .doc-actions{width:100%}
+  .doc-actions .btn{flex:1;justify-content:center;min-height:44px}
+  .legal-card{padding:18px}
+}
+
+@media print{
+  @page{margin:14mm}
+  body.subpage{background:#fff!important;color:#111!important;font-size:11px;line-height:1.5}
+  body.subpage::before,.cur-dot,.cur-ring,#bg,header,.crumb,.hatch,.page-head,.doc-bar,footer,#pal,#toast{display:none!important}
+  .wrap{width:100%!important;max-width:none!important}
+  .page-body{padding:0!important}
+  .doc-viewer,.doc-frame,.resume-sheet{border:0!important;background:#fff!important;box-shadow:none!important;padding:0!important;margin:0!important}
+  .resume-top,.resume-block h2{border-color:#ccc!important}
+  .resume-name,.resume-block h2,.resume-skill-row strong,.resume-item-head strong,.resume-links a{color:#111!important}
+  .resume-sub,.resume-copy,.resume-skill-row span,.resume-item-head strong span,.resume-item-head time,.resume-item-type,.resume-item .pts li,.resume-tags{color:#444!important}
+  .resume-block,.resume-item{break-inside:avoid}
+}

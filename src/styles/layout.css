@@ -15,7 +15,7 @@ h2 small::before{content:"// "}
 .more{color:var(--mut);font-size:12px}.more:hover{color:var(--fg)}
 footer{border-top:1px solid var(--line);padding:48px 0 28px}
 .fg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;max-width:760px}
-.fg h4{font-size:12px;font-weight:400;color:var(--mut);margin-bottom:8px}
+.fg h3,.fg h4{font-size:12px;font-weight:400;color:var(--mut);margin-bottom:8px}
 .fg a{display:block;color:var(--mut)}.fg a:hover{color:var(--fg);text-decoration:underline}
 .big{font-size:clamp(56px,15.5vw,230px);font-weight:800;line-height:.88;letter-spacing:-.05em;margin:48px 0 28px;user-select:none}
 .big span{display:block;letter-spacing:-.02em;-webkit-text-stroke:3px var(--fg);-webkit-text-fill-color:transparent;color:transparent;paint-order:stroke fill;text-rendering:geometricPrecision}

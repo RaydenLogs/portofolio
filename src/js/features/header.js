@@ -1,13 +1,12 @@
-import { $, $$, toast } from "../lib/dom.js";
-import { t } from "../i18n.js";
-import { RESUME_URL } from "../config.js";
+import { $, $$ } from "../lib/dom.js";
 
 export function initHeader() {
-  $$("[data-resume]").forEach((a) => (a.onclick = (e) => {
-    e.preventDefault();
-    if (RESUME_URL) open(RESUME_URL, "_blank", "noopener");
-    else toast(t("isi RESUME_URL di config.js||set RESUME_URL in config.js"));
-  }));
+  const root = document.body.dataset.root || "";
+  $$("[data-resume]").forEach((a) => {
+    a.href = `${root}resume/`;
+    a.removeAttribute("target");
+    a.removeAttribute("rel");
+  });
 
   // Resume, foto profil, dan GitHub muncul setelah blok info hero lewat dari layar.
   const items = $$("[data-reveal]"), zone = $(".id");

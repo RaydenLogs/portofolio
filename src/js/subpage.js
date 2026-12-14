@@ -1,0 +1,21 @@
+import { initPointer } from "./lib/pointer.js";
+import { initLang, onLang } from "./i18n.js";
+import { renderSubpage } from "./ui/render-subpage.js";
+import { initTheme } from "./features/theme.js";
+import { initPalette } from "./features/palette.js";
+import { initHeader } from "./features/header.js";
+import { initAvatar } from "./features/avatar.js";
+import { initCursor } from "./features/cursor.js";
+import { initBackground } from "./features/background.js";
+import { initRipple } from "./features/ripple.js";
+
+initPointer();
+onLang(renderSubpage);
+initLang();
+initTheme();
+initPalette();
+initHeader();
+initAvatar();
+initRipple();
+initCursor();
+initBackground();

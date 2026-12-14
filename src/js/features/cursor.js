@@ -1,7 +1,7 @@
 import { $, reduceMotion, finePointer } from "../lib/dom.js";
 import { pointer } from "../lib/pointer.js";
 
-const HOVER = "a,button,.pill,.card,.job,.sb,input";
+const HOVER = "a,button,.pill,.card,.job-card,.sb,input";
 
 // Kursor titik dan cincin. Cincin memanjang dan sedikit buram mengikuti kecepatan.
 export function initCursor() {

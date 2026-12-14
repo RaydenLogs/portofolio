@@ -3,9 +3,17 @@ import { t, getLang, setLang } from "../i18n.js";
 import { toggleTheme } from "./theme.js";
 import { copyMail } from "./contact.js";
 
-const go = (id) => () => $(id).scrollIntoView();
+const root = () => document.body.dataset.root || "";
+const go = (id) => () => {
+  const el = $(id);
+  if (el) el.scrollIntoView();
+  else location.href = root() + id;
+};
+const goPage = (p) => () => { location.href = root() + p; };
 const commands = () => [
   ["Ke atas||Top", "home", () => scrollTo(0, 0)],
+  ...(root() ? [["Beranda||Home", "/", goPage("")]] : []),
+  ["Resume||Resume", "/resume", goPage("resume/")],
   ["Bahasa & Software||Languages & Software", "#stack", go("#stack")],
   ["Tentang||About", "#tentang", go("#tentang")],
   ["Jejak||Journey", "#jejak", go("#jejak")],
@@ -14,6 +22,9 @@ const commands = () => [
   ["Desain||Designs", "#desain", go("#desain")],
   ["Gratis||Free To Use", "#gratis", go("#gratis")],
   ["Kontak||Contact", "#kontak", go("#kontak")],
+  ["Lisensi||License", "/license", goPage("license/")],
+  ["Kebijakan Privasi||Privacy Policy", "/privacy", goPage("privacy/")],
+  ["Ketentuan Layanan||Terms of Service", "/terms", goPage("terms/")],
   ["Salin email||Copy email", "copy", copyMail],
   ["Ganti tema||Toggle theme", "theme", toggleTheme],
   ["Ganti bahasa||Switch language", "ID/EN", () => setLang(getLang() === "id" ? "en" : "id")],
