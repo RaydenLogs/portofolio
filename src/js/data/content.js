@@ -239,23 +239,27 @@ export const quotes = [
   ],
   [
     "Mulai dari yang kecil||Start small",
-    "Yang besar menyusul||The big follows",
+    "Yang besar akan menyusul||The big will follows",
   ],
   [
     "Rapikan hari ini||Tidy up today",
     "Masa depan akan bertepuk tangan||The future will applaud",
   ],
   [
-    "Pixel yang dirapikan tak terlihat||The polished pixel goes unseen",
-    "Kualitasnya tetap terasa||Its quality is still felt",
+    "AI cuma bantu nulis||AI only helps you write",
+    "Bukan gantiin mikir||Not replace your thinking"
+  ],
+  [
+    "Detail yang dirapikan tidak terlihat||The refined details are not visible",
+    "Tapi kualitasnya tetap terasa||But the quality is still felt",
   ],
   [
     "Karya terbaik lahir dalam sunyi||The best work is born in silence",
-    "Tepuk tangan datang di akhir||Applause comes at the end",
+    "Tepuk tangan akan datang di akhir||The applause will come at the end",
   ],
   [
-    "Semua berawal dari||It all starts with",
-    "'Hello World'||'Hello World'",
+    "Semua programmer berawal dari||All programmers started from",
+    "'Hello World.'||'Hello World.'",
   ],
   [
     "Sunyi bukanlah sia-sia||Silence is not in vain",
@@ -266,11 +270,15 @@ export const quotes = [
     "Maknanya sampai tanpa bicara||The meaning lands without words",
   ],
   [
-    "Kode bersih butuh waktu||Clean code takes time",
-    "Hasilnya bicara sendiri||The result speaks for itself",
+    "Kode bisa minta ke AI||You can ask AI for code",
+    "Nalar tidak bisa di-generate||Reasoning can't be generated"
   ],
   [
-    "Mereka melihat karyaku||They see my work",
-    "Tanpa tahu siapa pembuatnya||Without knowing who made it",
+    "AI hanya menggantikan tenaga||AI only replaces the effort",
+    "Bukan tanggung jawab!||Not the responsibility!"
+  ],
+  [
+    "Semua memuji hasilnya||Everyone praises the result",
+    "Tak ada yang tahu siapa di baliknya||No one knows who is behind it"
   ],
 ];
