@@ -1,10 +1,13 @@
-import { $, $$ } from "../lib/dom.js";
+import { $, $$, toast } from "../lib/dom.js";
 import { t } from "../i18n.js";
 import { EMAIL, GITHUB_URL, RESUME_URL, TRAKTEER_URL } from "../config.js";
 import { hasLink } from "../lib/links.js";
 import { contactSocials } from "../data/socials.js";
 import { ic } from "./icons.js";
 import { pageTitles, resumePage, licensePage, privacyPage, termsPage } from "../data/pages.js";
+
+const copyIcon = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>`;
+const chevIcon = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 
 const docIcon = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>`;
 const printIcon = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>`;
@@ -109,51 +112,129 @@ function renderResume(root) {
   };
 }
 
-function renderLicense(root) {
-  const l = licensePage;
-  return {
-    crumb: t(l.crumb),
-    title: t(l.title),
-    updated: "",
-    lead: fillTokens(l.lead, root),
-    body: `
-      <div class="legal-wrap">
-        <hr class="legal-sep">
-        <div class="legal-card">
-          <h2>${l.mitTitle}</h2>
-          <p class="legal-copy">${l.copyright}</p>
-          ${l.mitParagraphs.map((p) => `<p>${p}</p>`).join("")}
-        </div>
-        <div class="prose-stack">
-          <section class="prose-sec">
-            <h2>${t(l.creativeTitle)}</h2>
-            <ul class="pts">${l.creativePoints.map((p) => `<li>${t(p)}</li>`).join("")}</ul>
-          </section>
-        </div>
-        <p class="legal-note">${fillTokens(l.note, root)}</p>
-      </div>
-    `,
-  };
-}
+const docTabs = [
+  ["license", "Lisensi||License"],
+  ["privacy", "Privasi||Privacy"],
+  ["terms", "Ketentuan||Terms"],
+];
 
-function renderProsePage(data, root) {
+const mitBlock = (m) => `
+  <figure class="mit-box">
+    <div class="mit-bar">
+      <span class="doc-file">${docIcon}<span>${m.file}</span></span>
+      <button type="button" class="btn" id="copyMit" data-ripple>${copyIcon}<span>${t("Salin teks||Copy text")}</span></button>
+    </div>
+    <div class="mit-body" id="mitText">
+      <p class="mit-copy">${m.copyright}</p>
+      ${m.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+    </div>
+  </figure>`;
+
+function renderDoc(data, page, root) {
+  const secs = data.sections;
+  const id = (i) => `${page}-${i + 1}`;
+  const no = (i) => String(i + 1).padStart(2, "0");
+
+  const tabs = `
+    <nav class="doc-tabs" aria-label="${t("Dokumen hukum||Legal documents")}">
+      ${docTabs.map(([slug, label]) => slug === page
+        ? `<span class="on" aria-current="page">${t(label)}</span>`
+        : `<a href="${root}${slug}/">${t(label)}</a>`).join("")}
+    </nav>`;
+
+  const glance = data.glance?.length ? `
+    <div class="doc-glance" role="group" aria-label="${t("Ringkasan singkat||At a glance")}">
+      <p class="glance-label">${t("Ringkasan singkat||At a glance")}</p>
+      <div class="glance-grid">
+        ${data.glance.map((g) => `<div class="glance-card"><strong>${t(g.title)}</strong><p>${t(g.text)}</p></div>`).join("")}
+      </div>
+    </div>` : "";
+
+  const toc = `
+    <nav class="toc" aria-label="${t("Daftar isi||Table of contents")}">
+      <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="tocList">
+        <span>${t("Daftar isi||Table of contents")}</span><span class="toc-n">${secs.length}</span>${chevIcon}
+      </button>
+      <p class="toc-title">${t("Daftar isi||Table of contents")}</p>
+      <ol id="tocList">
+        ${secs.map((s, i) => `<li><a href="#${id(i)}"><span>${no(i)}</span>${t(s.heading)}</a></li>`).join("")}
+      </ol>
+    </nav>`;
+
+  const body = secs.map((s, i) => `
+    <section class="doc-sec" id="${id(i)}">
+      <h2><span class="sec-no" aria-hidden="true">${no(i)}</span>${t(s.heading)}</h2>
+      ${(s.paragraphs || []).map((p) => `<p>${fillTokens(p, root)}</p>`).join("")}
+      ${s.mit ? mitBlock(data.mit) : ""}
+      ${s.bullets ? `<ul class="pts">${s.bullets.map((b) => `<li>${fillTokens(b, root)}</li>`).join("")}</ul>` : ""}
+    </section>`).join("");
+
   return {
     crumb: t(data.crumb),
     title: t(data.title),
-    updated: t(data.updated),
+    updated: data.updated ? t(data.updated) : "",
     lead: fillTokens(data.lead, root),
     body: `
-      <div class="legal-wrap prose-stack">
-        ${data.sections.map((s) => `
-          <section class="prose-sec">
-            <h2>${t(s.heading)}</h2>
-            ${s.paragraphs.map((p) => `<p>${fillTokens(p, root)}</p>`).join("")}
-            ${s.bullets ? `<ul class="pts">${s.bullets.map((b) => `<li>${fillTokens(b, root)}</li>`).join("")}</ul>` : ""}
-          </section>
-        `).join("")}
-      </div>
-    `,
+      ${tabs}
+      ${glance}
+      <div class="doc-layout">
+        ${toc}
+        <div class="doc-main">
+          ${body}
+          <a class="to-top" href="#top">↑ ${t("Kembali ke atas||Back to top")}</a>
+        </div>
+      </div>`,
   };
+}
+
+let spy;
+let hashDone = false;
+
+// Interaksi halaman dokumen: buka-tutup daftar isi, penanda bagian aktif, salin lisensi.
+function initDocUi() {
+  spy?.disconnect();
+  const toc = $(".toc");
+  if (!toc) return;
+
+  const toggle = $(".toc-toggle", toc);
+  toggle.onclick = () => {
+    const open = toc.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+
+  const links = $$("#tocList a", toc);
+  const mark = (hash) => links.forEach((a) => {
+    const on = a.getAttribute("href") === hash;
+    a.classList.toggle("on", on);
+    if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+  });
+  links.forEach((a) => a.addEventListener("click", () => {
+    mark(a.getAttribute("href"));
+    toc.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  }));
+
+  const secs = $$(".doc-sec");
+  if ("IntersectionObserver" in window) {
+    spy = new IntersectionObserver((entries) => {
+      const hit = entries.filter((e) => e.isIntersecting).sort((x, y) => x.boundingClientRect.top - y.boundingClientRect.top)[0];
+      if (hit) mark(`#${hit.target.id}`);
+    }, { rootMargin: "-80px 0px -65% 0px" });
+    secs.forEach((el) => spy.observe(el));
+  }
+
+  const copy = $("#copyMit");
+  if (copy) copy.onclick = async () => {
+    const text = $("#mitText").innerText.trim();
+    try { await navigator.clipboard.writeText(text); toast(t("lisensi disalin||license copied")); }
+    catch { toast(t("gagal menyalin||copy failed")); }
+  };
+
+  // Konten dibuat lewat JS, jadi lompatan ke #bagian dilakukan manual saat pertama dimuat.
+  if (!hashDone && location.hash) {
+    hashDone = true;
+    try { $(decodeURIComponent(location.hash))?.scrollIntoView(); } catch {}
+  }
 }
 
 export function renderSubpage() {
@@ -163,9 +244,9 @@ export function renderSubpage() {
 
   let view;
   if (page === "resume") view = renderResume(root);
-  else if (page === "license") view = renderLicense(root);
-  else if (page === "privacy") view = renderProsePage(privacyPage, root);
-  else view = renderProsePage(termsPage, root);
+  else if (page === "license") view = renderDoc(licensePage, page, root);
+  else if (page === "privacy") view = renderDoc(privacyPage, page, root);
+  else view = renderDoc(termsPage, page, root);
 
   $("#crumbCur").textContent = view.crumb;
   $("#pageTitle").textContent = view.title;
@@ -177,6 +258,7 @@ export function renderSubpage() {
 
   const printBtn = $("#printResume");
   if (printBtn) printBtn.onclick = () => window.print();
+  initDocUi();
 
   $("#donateIc").innerHTML = ic("trakteer");
   const donate = $("#donate");

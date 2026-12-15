@@ -46,80 +46,115 @@ export const resumePage = {
   },
 };
 
+const UPDATED = "Terakhir diperbarui: 14 Desember 2026||Last updated: December 14, 2026";
+
+/*
+ * Struktur halaman dokumen:
+ * lead = pengantar, glance = ringkasan singkat (judul + teks),
+ * sections = bagian bernomor otomatis. Opsi bagian: paragraphs, bullets, mit (blok teks lisensi).
+ */
 export const licensePage = {
   crumb: "Lisensi||License",
   title: "Lisensi||License",
-  lead: "Lisensi MIT di bawah ini berlaku untuk kode sumber terbuka yang saya publikasikan di {github} dan proyek yang secara eksplisit ditandai gratis atau open source di situs ini. Jika sebuah repository memiliki berkas {licenseChip} sendiri, ketentuan di berkas repository tersebut yang berlaku lebih dulu.||The MIT License below applies to open-source code I publish under {github} and items explicitly marked free or open source on this site. If a repository includes its own {licenseChip} file, that repository file always takes priority.",
-  mitTitle: "MIT License",
-  copyright: "Copyright (c) 2026 Muh Rayhan S (Rayden Logs)",
-  mitParagraphs: [
-    "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
-    "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
-    "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+  lead: "Lisensi MIT berlaku untuk kode sumber terbuka yang saya rilis di {github}, serta proyek yang ditandai gratis atau open source di situs ini. Jika sebuah repository menyertakan berkas {licenseChip} sendiri, berkas itulah yang berlaku lebih dulu.||The MIT License applies to the open-source code I publish at {github} and to projects marked as free or open source on this site. If a repository ships its own {licenseChip} file, that file takes priority.",
+  glance: [
+    { title: "Kode sumber||Source code", text: "Berlisensi MIT: bebas dipakai, diubah, dan disebarkan selama pemberitahuan hak cipta disertakan.||MIT-licensed: free to use, modify, and distribute as long as the copyright notice is included." },
+    { title: "Karya visual||Visual work", text: "Desain, ilustrasi, model 3D, dan aset serupa tidak berlisensi MIT. Pemakaian ulang atau komersial perlu izin tertulis.||Designs, illustrations, 3D models, and similar assets are not MIT-licensed. Reuse or commercial use needs written permission." },
+    { title: "File mentah||Source files", text: "File yang dapat diedit tidak otomatis ikut diserahkan, kecuali disepakati tertulis sejak awal.||Editable files are not included by default unless agreed in writing upfront." },
   ],
-  creativeTitle: "Karya Desain, Aset 3D, dan Proyek Klien (Non-MIT)||Design Work, 3D Assets, and Client Projects (Non-MIT)",
-  creativePoints: [
-    "Desain grafis, ilustrasi, UI/UX, model 3D, map Roblox, video, serta aset visual di bawah nama Rayden Viz atau Rayden Logs tidak dirilis dengan lisensi MIT kecuali dinyatakan tertulis.||Graphic design, illustrations, UI/UX, 3D models, Roblox maps, videos, and visual assets under Rayden Viz or Rayden Logs are not released under the MIT License unless stated in writing.",
-    "Anda tidak boleh mengunduh ulang, mengklaim sebagai karya sendiri, menjual kembali, atau memakai aset portofolio maupun karya komisi untuk kebutuhan komersial tanpa izin tertulis atau pelunasan kesepakatan kerja.||You may not re-upload, claim as your own, resell, or use portfolio assets or commissioned work commercially without written permission or full completion of an agreed contract.",
-    "File mentah atau file yang dapat diedit (seperti .fig, .cdr, .psd, .blend, .rbxl, dan repository privat) tetap menjadi milik pencipta dan tidak otomatis diserahkan bersama hasil akhir, kecuali disepakati secara tertulis sejak awal.||Source or editable files (such as .fig, .cdr, .psd, .blend, .rbxl, and private repositories) remain the creator's property and are not automatically included with final deliverables unless agreed in writing upfront.",
+  mit: {
+    file: "LICENSE",
+    copyright: "Copyright (c) 2026 Muh Rayhan S (Rayden Logs)",
+    paragraphs: [
+      "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+      "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+      "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+    ],
+  },
+  sections: [
+    {
+      heading: "Kode sumber terbuka (Lisensi MIT)||Open-source code (MIT License)",
+      paragraphs: [
+        "Naskah di bawah ini adalah teks resmi Lisensi MIT, ditulis dalam bahasa Inggris sesuai aslinya.||The text below is the official MIT License, reproduced in its original English.",
+      ],
+      mit: true,
+    },
+    {
+      heading: "Karya desain, aset 3D, dan proyek klien (di luar MIT)||Design work, 3D assets, and client projects (outside MIT)",
+      bullets: [
+        "Desain grafis, ilustrasi, UI/UX, model 3D, map Roblox, video, dan aset visual lain di bawah nama Rayden Viz atau Rayden Logs tidak dirilis dengan Lisensi MIT, kecuali dinyatakan tertulis.||Graphic designs, illustrations, UI/UX, 3D models, Roblox maps, videos, and other visual assets under the Rayden Viz or Rayden Logs name are not released under the MIT License unless stated in writing.",
+        "Anda tidak diperkenankan mengunggah ulang, mengklaim sebagai karya sendiri, menjual kembali, atau memakai aset portofolio maupun karya komisi untuk keperluan komersial tanpa izin tertulis atau tanpa pelunasan sesuai kesepakatan kerja.||You may not re-upload, claim as your own, resell, or use portfolio assets or commissioned work commercially without written permission or full payment under the agreed contract.",
+        "File mentah atau file yang dapat diedit (seperti .fig, .cdr, .psd, .blend, .rbxl, dan repository privat) tetap menjadi milik pencipta dan tidak otomatis diserahkan bersama hasil akhir, kecuali disepakati tertulis sejak awal.||Source or editable files (such as .fig, .cdr, .psd, .blend, .rbxl, and private repositories) remain the creator's property and are not included with final deliverables unless agreed in writing upfront.",
+      ],
+    },
+    {
+      heading: "Dokumen terkait||Related documents",
+      paragraphs: [
+        "Halaman ini hanya mengatur lisensi kode sumber dan karya visual. Penggunaan situs serta aturan kerja sama proyek diatur dalam {terms} dan {privacy}.||This page covers only the licensing of source code and visual work. Use of this site and project terms are covered by the {terms} and the {privacy}.",
+      ],
+    },
   ],
-  note: "Catatan: halaman ini hanya mengatur lisensi kode sumber dan karya visual. Penggunaan situs ini serta aturan kerja sama proyek diatur pada {terms} dan {privacy}.||Note: this page governs code and visual asset licensing only. Website usage and project work agreements are governed by the {terms} and {privacy}.",
 };
 
 export const privacyPage = {
   crumb: "Privasi||Privacy",
   title: "Kebijakan Privasi||Privacy Policy",
-  updated: "Terakhir diperbarui: 14 Desember 2026||Last updated: December 14, 2026",
-  lead: "Kebijakan ini berlaku untuk raydenviz.my.id beserta halaman terkait dan proyek publik di {github} yang menautkan ke halaman ini. Jika proyek tertentu memiliki kebijakan privasi sendiri, kebijakan proyek tersebut yang berlaku.||This policy applies to raydenviz.my.id, its subpages, and public repositories under {github} that link here. If a specific project has its own privacy policy, that project's policy applies.",
+  updated: UPDATED,
+  lead: "Kebijakan ini berlaku untuk raydenviz.my.id, halaman-halaman di dalamnya, dan proyek publik di {github} yang menautkan ke halaman ini. Jika sebuah proyek memiliki kebijakan privasi sendiri, kebijakan itulah yang berlaku.||This policy applies to raydenviz.my.id, its subpages, and public repositories at {github} that link here. If a project has its own privacy policy, that policy applies instead.",
+  glance: [
+    { title: "Tanpa akun dan pelacak iklan||No accounts or ad trackers", text: "Situs ini tidak punya sistem akun, pelacak iklan, maupun basis data pengunjung.||This site has no accounts, ad trackers, or visitor database." },
+    { title: "Data tidak dijual||Data is never sold", text: "Saya tidak menjual, menyewakan, atau memperdagangkan data pribadi siapa pun.||I do not sell, rent, or trade anyone's personal data." },
+    { title: "Formulir diproses di browser||Form stays in your browser", text: "Isi formulir kontak hanya disusun di browser untuk membuka aplikasi email atau WhatsApp Anda.||Contact form content is only composed in your browser to open your email or WhatsApp app." },
+  ],
   sections: [
     {
-      heading: "Siapa pengelola situs ini||Who runs this site",
+      heading: "Pengelola situs||Who runs this site",
       paragraphs: [
-        "Situs ini dikelola secara perorangan oleh Muh Rayhan S (dikenal sebagai Rayden Logs untuk pengembangan perangkat lunak dan Rayden Viz untuk desain grafis), bukan oleh perusahaan atau badan hukum.||This site is operated individually by Muh Rayhan S (known as Rayden Logs for software development and Rayden Viz for graphic design), not by a company or corporate entity.",
+        "Situs ini dikelola secara perorangan oleh Muh Rayhan S, dikenal sebagai Rayden Logs untuk pengembangan perangkat lunak dan Rayden Viz untuk desain grafis. Situs ini tidak dikelola oleh perusahaan atau badan hukum.||This site is run by an individual, Muh Rayhan S, known as Rayden Logs for software development and Rayden Viz for graphic design. It is not operated by a company or legal entity.",
       ],
     },
     {
-      heading: "Data yang dikumpulkan||What data gets collected",
+      heading: "Data yang dikumpulkan||Data I collect",
       paragraphs: [
-        "Situs portofolio ini tidak memiliki sistem akun, pelacak iklan, ataupun basis data pengunjung. Saya tidak menjual, menyewakan, atau memperdagangkan data pribadi siapa pun.||This portfolio has no user accounts, advertising trackers, or visitor database. I do not sell, rent, or trade anyone's personal data.",
-        "Untuk kenyamanan tampilan, browser Anda menyimpan tiga pengaturan lokal di localStorage perangkat Anda sendiri: pilihan tema gelap/terang (th), bahasa (lg), dan mode formulir kontak (cm).||For display preferences, your browser stores three local settings in your device's localStorage: theme mode (th), language (lg), and contact form mode (cm).",
-        "Saat Anda mengisi formulir di section Kontak dan menekan tombol Kirim, nama dan pesan hanya disusun di browser untuk membuka aplikasi email atau WhatsApp Anda. Tidak ada salinan formulir yang disimpan oleh server milik saya.||When you fill out the Contact form and press Send, your name and message are formatted locally in the browser to open your email or WhatsApp app. No copy of the form is stored by a server I run.",
+        "Situs portofolio ini tidak memiliki sistem akun, pelacak iklan, maupun basis data pengunjung. Saya tidak menjual, menyewakan, atau memperdagangkan data pribadi siapa pun.||This portfolio has no user accounts, advertising trackers, or visitor database. I do not sell, rent, or trade anyone's personal data.",
+        "Agar tampilan sesuai preferensi Anda, browser menyimpan tiga pengaturan di localStorage perangkat Anda: tema gelap/terang (th), bahasa (lg), dan mode formulir kontak (cm). Pengaturan ini hanya tersimpan di perangkat Anda.||To remember your display preferences, your browser stores three settings in your device's localStorage: theme (th), language (lg), and contact form mode (cm). These settings stay on your device.",
+        "Saat Anda mengisi formulir di bagian Kontak lalu menekan Kirim, nama dan pesan Anda hanya disusun di browser untuk membuka aplikasi email atau WhatsApp. Server milik saya tidak menyimpan salinan formulir tersebut.||When you fill out the Contact form and press Send, your name and message are only composed in your browser to open your email or WhatsApp app. No copy of the form is stored on any server I run.",
       ],
     },
     {
       heading: "Layanan pihak ketiga||Third-party services",
       paragraphs: [
-        "Situs statis ini di-host di GitHub Pages dan memuat font dari Google Fonts. Penyedia infrastruktur tersebut dapat mencatat log teknis standar (seperti alamat IP, jenis browser, atau waktu akses) sesuai kebijakan privasi masing-masing.||This static site is hosted on GitHub Pages and loads fonts from Google Fonts. Those infrastructure providers may keep standard access logs (such as IP addresses, browser type, or request timestamps) under their own privacy policies.",
-        "Tautan eksternal ke GitHub, Instagram, Threads, Discord, Trakteer, Roblox, Mediafire, Carrd, atau WhatsApp tunduk pada aturan dan kebijakan privasi platform tujuan.||External links to GitHub, Instagram, Threads, Discord, Trakteer, Roblox, Mediafire, Carrd, or WhatsApp are governed by each destination platform's own terms and privacy policy.",
+        "Situs statis ini di-host di GitHub Pages dan memuat font dari Google Fonts. Kedua penyedia tersebut dapat mencatat log teknis standar, seperti alamat IP, jenis browser, dan waktu akses, sesuai kebijakan privasi masing-masing.||This static site is hosted on GitHub Pages and loads fonts from Google Fonts. Both providers may keep standard technical logs, such as IP addresses, browser type, and access times, in line with their own privacy policies.",
+        "Tautan ke platform lain, seperti GitHub, Instagram, Threads, Discord, Trakteer, Roblox, Mediafire, Carrd, atau WhatsApp, tunduk pada ketentuan dan kebijakan privasi platform tujuan.||Links to other platforms, such as GitHub, Instagram, Threads, Discord, Trakteer, Roblox, Mediafire, Carrd, or WhatsApp, are governed by each platform's own terms and privacy policy.",
       ],
     },
     {
-      heading: "Kerahasiaan materi klien||Client project confidentiality",
+      heading: "Kerahasiaan materi klien||Client confidentiality",
       paragraphs: [
-        "Brief, aset mentah, kredensial uji coba, atau dokumen yang Anda kirim saat berdiskusi maupun bekerja sama dengan saya hanya digunakan untuk menyelesaikan proyek yang disepakati.||Briefs, raw assets, test credentials, or documents you share during discussions or active project work are used solely to complete the agreed project.",
-        "Saya tidak membagikan data klien ke pihak lain di luar kebutuhan teknis proyek. Namun saya berhak menampilkan hasil karya akhir pada portofolio saya, kecuali kedua pihak menyepakati perjanjian kerahasiaan (NDA) tertulis sebelum pekerjaan dimulai.||I do not share client materials outside what is technically required for the project. I retain the right to showcase finished deliverables in my portfolio unless both parties agree to a written NDA before work begins.",
+        "Brief, aset mentah, kredensial uji coba, dan dokumen yang Anda kirim selama diskusi atau pengerjaan proyek hanya saya gunakan untuk menyelesaikan proyek yang disepakati.||Briefs, raw assets, test credentials, and documents you share during discussions or active project work are used only to complete the agreed project.",
+        "Saya tidak membagikan materi klien kepada pihak lain di luar kebutuhan teknis proyek. Meski demikian, saya berhak menampilkan hasil akhir di portofolio, kecuali kedua pihak menyepakati perjanjian kerahasiaan (NDA) tertulis sebelum pekerjaan dimulai.||I do not share client materials beyond what the project technically requires. However, I may showcase finished work in my portfolio unless both parties agree to a written non-disclosure agreement (NDA) before work begins.",
       ],
     },
     {
-      heading: "Tanggung jawab Anda||Your responsibility",
+      heading: "Tanggung jawab Anda||Your responsibilities",
       paragraphs: [
-        "Periksa kebijakan privasi layanan pihak ketiga yang dipakai dalam suatu proyek sebelum membuat akun atau mengunggah data. Jangan mengirim kata sandi utama, kunci API produksi, atau informasi pembayaran rahasia melalui formulir publik atau pesan singkat tanpa pengamanan yang disepakati.||Review the privacy policy of any third-party service used in a project before creating accounts or uploading data. Do not send primary passwords, production API keys, or sensitive payment credentials through public forms or unencrypted chat without an agreed process.",
+        "Baca kebijakan privasi layanan pihak ketiga yang dipakai dalam proyek sebelum Anda membuat akun atau mengunggah data. Jangan mengirim kata sandi utama, kunci API produksi, atau informasi pembayaran yang sensitif melalui formulir publik atau pesan singkat tanpa proses pengamanan yang disepakati.||Review the privacy policy of any third-party service used in a project before creating an account or uploading data. Do not send primary passwords, production API keys, or sensitive payment information through public forms or unencrypted chat without an agreed security process.",
       ],
     },
     {
       heading: "Perubahan kebijakan||Changes to this policy",
       paragraphs: [
-        "Kebijakan ini dapat diperbarui sewaktu-waktu tanpa pemberitahuan terpisah. Tanggal pembaruan terbaru dicantumkan di bagian atas halaman, dan penggunaan situs setelah perubahan berarti Anda menyetujui pembaruan tersebut.||This policy may be updated at any time without separate notice. The latest update date is shown at the top of this page, and continued use after changes implies acceptance.",
+        "Kebijakan ini dapat diperbarui sewaktu-waktu tanpa pemberitahuan terpisah. Tanggal pembaruan terakhir tertera di bagian atas halaman. Dengan tetap menggunakan situs setelah perubahan berlaku, Anda dianggap menyetujui pembaruan tersebut.||This policy may be updated at any time without separate notice. The latest update date appears at the top of this page, and continuing to use the site after a change means you accept it.",
       ],
     },
     {
       heading: "Kontak||Contact",
       paragraphs: [
-        "Jika ada pertanyaan mengenai privasi atau permintaan penghapusan data komunikasi proyek, hubungi saya melalui:||If you have questions about privacy or want project communication records removed, reach me through:",
+        "Untuk pertanyaan tentang privasi atau permintaan penghapusan catatan komunikasi proyek, hubungi saya melalui:||For privacy questions, or to request removal of project communication records, contact me via:",
       ],
       bullets: [
-        "Email langsung ke {email}||Direct email to {email}",
-        "Isu pada repository terkait di {github}||An issue on the relevant repository at {github}",
+        "Email langsung ke {email}||Email me directly at {email}",
+        "Isu pada repository terkait di {github}||Open an issue on the relevant repository at {github}",
       ],
     },
   ],
@@ -128,82 +163,87 @@ export const privacyPage = {
 export const termsPage = {
   crumb: "Ketentuan||Terms",
   title: "Ketentuan Layanan||Terms of Service",
-  updated: "Terakhir diperbarui: 14 Desember 2026||Last updated: December 14, 2026",
-  lead: "Ketentuan ini berlaku untuk situs raydenviz.my.id, proyek publik di {github} yang menautkan ke halaman ini, serta menjadi acuan dasar kesepakatan kerja jasa Developer dan Desainer Grafis sebelum kontrak tertulis terpisah disepakati.||These terms apply to raydenviz.my.id, public projects under {github} linking here, and serve as the baseline working terms for Developer and Graphic Design engagements unless replaced by a separate signed agreement.",
+  updated: UPDATED,
+  lead: "Ketentuan ini berlaku untuk raydenviz.my.id dan proyek publik di {github} yang menautkan ke halaman ini. Ketentuan ini juga menjadi dasar kesepakatan kerja jasa Developer dan Desainer Grafis selama belum ada kontrak tertulis tersendiri.||These terms apply to raydenviz.my.id and to public projects at {github} that link here. They also set the baseline for Developer and Graphic Design engagements until a separate written agreement is signed.",
+  glance: [
+    { title: "DP di awal||Deposit first", text: "Pengerjaan dimulai setelah ruang lingkup disepakati tertulis dan DP diterima.||Work starts once the scope is agreed in writing and the deposit is received." },
+    { title: "Revisi sesuai kesepakatan||Revisions as agreed", text: "Revisi minor mengikuti kesepakatan awal; perubahan besar atau permintaan di luar lingkup dikenai biaya tambahan.||Minor revisions follow the initial agreement; major changes or out-of-scope requests are billed extra." },
+    { title: "Hak pakai setelah lunas||Rights after full payment", text: "Hasil akhir diserahkan dan hak pakai diberikan setelah pelunasan penuh.||Final files are delivered and usage rights granted after full payment." },
+  ],
   sections: [
     {
-      heading: "1. Penerimaan ketentuan||1. Acceptance",
+      heading: "Penerimaan ketentuan||Acceptance of terms",
       paragraphs: [
-        "Dengan mengakses situs ini, menjalankan proyek publik saya, atau menyepakati pengerjaan jasa, Anda menyetujui ketentuan di halaman ini. Jika ada perjanjian kerja tertulis yang ditandatangani kedua pihak, ketentuan khusus pada perjanjian tersebut berlaku lebih tinggi untuk poin yang diatur di dalamnya.||By accessing this site, using my public projects, or engaging my services, you agree to these terms. If both parties sign a separate written contract, that contract overrides any conflicting terms here.",
+        "Dengan mengakses situs ini, menggunakan proyek publik saya, atau memesan jasa saya, Anda menyetujui ketentuan di halaman ini. Jika kedua pihak menandatangani perjanjian kerja tertulis, ketentuan dalam perjanjian itu diutamakan untuk hal-hal yang diaturnya.||By accessing this site, using my public projects, or engaging my services, you agree to these terms. If both parties sign a separate written contract, that contract takes precedence on any conflicting points.",
       ],
     },
     {
-      heading: "2. Ruang lingkup kerja dan diskusi awal||2. Project scope and early discussions",
+      heading: "Ruang lingkup kerja dan diskusi awal||Project scope and early discussions",
       paragraphs: [
-        "Obrolan awal, konsultasi singkat, atau estimasi harga belum mengikat jadwal pengerjaan maupun pemesanan waktu kerja. Pekerjaan baru dianggap aktif setelah ruang lingkup (daftar fitur, jumlah/ukuran desain, tenggat waktu, dan biaya) disepakati secara tertulis lewat email atau chat resmi serta uang muka diterima.||Initial chats, brief consultations, or price estimates do not lock my schedule or obligate work to start. A project becomes active only after scope (features, deliverable count or sizes, timeline, and fee) is agreed in writing and the initial deposit is received.",
-        "Permintaan fitur baru, halaman tambahan, variasi ukuran desain, atau perubahan konsep di luar kesepakatan awal tidak otomatis masuk dalam biaya pertama. Penambahan tersebut dihitung sebagai pekerjaan tambahan dengan penyesuaian biaya dan tenggat waktu yang disepakati ulang sebelum dikerjakan.||Requests for new features, extra pages, additional design formats, or concept pivots outside the initial brief are not included in the original fee. Additions are quoted as extra scope with updated cost and timeline approval before work proceeds.",
+        "Obrolan awal, konsultasi singkat, dan estimasi harga belum mengikat jadwal maupun mewajibkan saya memulai pekerjaan. Proyek dianggap aktif setelah ruang lingkup (daftar fitur, jumlah atau ukuran desain, tenggat, dan biaya) disepakati tertulis lewat email atau chat resmi, dan uang muka sudah diterima.||Initial chats, brief consultations, and price estimates do not reserve my schedule or oblige me to start work. A project becomes active once its scope (features, number or sizes of deliverables, timeline, and fee) is agreed in writing by email or official chat and the deposit is received.",
+        "Permintaan di luar kesepakatan awal, seperti fitur baru, halaman tambahan, variasi ukuran desain, atau perubahan konsep, tidak termasuk dalam biaya awal. Permintaan tersebut dihitung sebagai pekerjaan tambahan, dan biaya serta tenggatnya disepakati ulang sebelum dikerjakan.||Requests outside the initial agreement, such as new features, extra pages, additional design formats, or concept changes, are not covered by the original fee. They are quoted as additional work, and the cost and timeline are agreed again before work proceeds.",
       ],
     },
     {
-      heading: "3. Pembayaran, uang muka (DP), dan pembatalan||3. Payment, deposits, and cancellation",
+      heading: "Pembayaran, uang muka (DP), dan pembatalan||Payment, deposits, and cancellation",
       paragraphs: [
-        "Setiap proyek berbayar atau komisi memerlukan uang muka (DP) di awal sesuai kesepakatan sebelum sketsa, desain awal, atau kode mulai dibuat. Tanpa DP, saya tidak berkewajiban menahan slot waktu atau memulai produksi.||Paid projects and commissions require an agreed upfront deposit before sketching, design drafts, or coding begin. Without a deposit, I am not obligated to reserve schedule capacity or start production.",
-        "Uang muka mengamankan slot waktu dan menutup riset awal sehingga tidak dapat dikembalikan apabila pembatalan berasal dari pihak klien setelah pengerjaan dimulai. Jika pembatalan terjadi di tengah proyek, total pembayaran minimal harus menutup persentase pekerjaan yang sudah diselesaikan.||Deposits reserve production time and cover initial research, so they are non-refundable if the client cancels after work has started. If a project is canceled mid-way by the client, payments made must at least cover the completed portion of work.",
-        "File akhir resolusi penuh, build aplikasi siap pakai, akses deploy, maupun kode sumber produksi hanya diserahkan setelah pelunasan 100% diterima. Sebelum pelunasan, pratinjau diberikan dalam bentuk tangkapan layar, video demo, tautan uji terbatas, atau file ber-watermark.||Final full-resolution assets, production app builds, deployment access, or production source code are delivered only after 100% full payment is received. Prior to final payment, previews are shared as screenshots, demo videos, restricted staging links, or watermarked previews.",
+        "Setiap proyek berbayar atau komisi memerlukan uang muka (DP) sesuai kesepakatan sebelum sketsa, desain awal, atau kode mulai dibuat. Tanpa DP, saya tidak wajib menyediakan slot kerja maupun memulai pengerjaan.||Every paid project or commission requires an agreed deposit before sketching, draft designs, or coding begin. Without a deposit, I am not obliged to reserve time or start production.",
+        "DP mengamankan slot kerja dan menutup biaya riset awal, sehingga tidak dapat dikembalikan jika klien membatalkan setelah pengerjaan dimulai. Jika klien membatalkan di tengah proyek, total pembayaran minimal harus mencakup porsi pekerjaan yang sudah selesai.||The deposit reserves production time and covers initial research, so it is non-refundable if the client cancels after work has started. If the client cancels mid-project, payments made must at least cover the portion of work already completed.",
+        "File akhir beresolusi penuh, build aplikasi siap pakai, akses deploy, dan kode sumber produksi baru diserahkan setelah pelunasan 100% diterima. Sebelum itu, pratinjau diberikan berupa tangkapan layar, video demo, tautan uji terbatas, atau file ber-watermark.||Full-resolution final files, production-ready app builds, deployment access, and production source code are delivered only after 100% payment is received. Until then, previews are shared as screenshots, demo videos, restricted staging links, or watermarked files.",
       ],
     },
     {
-      heading: "4. Revisi dan umpan balik klien||4. Revisions and client feedback",
+      heading: "Revisi dan umpan balik klien||Revisions and client feedback",
       paragraphs: [
-        "Jumlah revisi minor ditentukan pada kesepakatan awal setiap proyek. Revisi minor mencakup penyesuaian kecil seperti perbaikan teks, warna, tata letak ringan, atau bug pada fitur yang sudah disepakati, bukan pembuatan konsep baru dari nol.||The number of minor revision rounds is set in each project's initial agreement. Minor revisions cover small adjustments such as copy edits, color tweaks, light layout adjustments, or bug fixes within the agreed scope, not starting over with a new concept.",
-        "Jika klien sudah menyetujui suatu tahap (misalnya wireframe, sketsa, atau konsep utama) lalu meminta perubahan arah besar setelahnya, perubahan tersebut dihitung sebagai revisi mayor dengan biaya tambahan.||If the client approves a milestone (such as wireframes, sketches, or main direction) and later requests a major direction change, that change is billed as a major revision.",
-        "Keterlambatan pengiriman materi atau umpan balik dari klien akan menggeser jadwal selesai secara proporsional. Apabila klien tidak memberikan tanggapan selama lebih dari 14 hari kalender sejak pengiriman draf atau permintaan konfirmasi terakhir tanpa pemberitahuan, proyek dapat dianggap selesai pada tahap terakhir atau dijeda tanpa pengembalian DP, dan kelanjutannya mengikuti ketersediaan jadwal baru.||Delays in client materials or feedback shift the delivery deadline proportionally. If a client becomes unresponsive for more than 14 calendar days after a draft or confirmation request without notice, the project may be closed at the current stage or paused without deposit refund, with resumption subject to new scheduling.",
+        "Jumlah revisi minor ditetapkan dalam kesepakatan awal tiap proyek. Revisi minor mencakup penyesuaian kecil, seperti perbaikan teks, warna, tata letak ringan, atau bug pada fitur yang sudah disepakati, dan tidak mencakup pembuatan konsep baru dari nol.||The number of minor revision rounds is set in each project's initial agreement. Minor revisions cover small adjustments, such as copy edits, color tweaks, light layout changes, or bug fixes within the agreed scope, not creating a new concept from scratch.",
+        "Jika klien sudah menyetujui suatu tahap (misalnya wireframe, sketsa, atau arah utama) lalu meminta perubahan arah yang besar, perubahan itu dihitung sebagai revisi mayor dengan biaya tambahan.||If the client approves a milestone (such as wireframes, sketches, or the main direction) and later requests a major change in direction, it is billed as a major revision.",
+        "Keterlambatan materi atau umpan balik dari klien menggeser tanggal selesai secara proporsional. Jika klien tidak merespons lebih dari 14 hari kalender sejak draf atau permintaan konfirmasi terakhir dikirim, tanpa pemberitahuan, proyek dapat dinyatakan selesai pada tahap terakhir atau dijeda tanpa pengembalian DP. Kelanjutannya mengikuti ketersediaan jadwal baru.||Delays in client materials or feedback shift the delivery date proportionally. If a client does not respond for more than 14 calendar days after the latest draft or confirmation request, without notice, the project may be closed at its current stage or paused without a deposit refund. Resuming it depends on my new availability.",
       ],
     },
     {
-      heading: "5. Hak cipta, kepemilikan, dan file mentah||5. Intellectual property and source files",
+      heading: "Hak cipta, kepemilikan, dan file mentah||Intellectual property and source files",
       paragraphs: [
-        "Selama pembayaran belum lunas sepenuhnya, seluruh hak cipta atas draf, desain, aset 3D, maupun kode tetap berada pada saya (Muh Rayhan S). Draf atau pratinjau yang ditolak maupun belum dilunasi tidak boleh digunakan, dipublikasikan, atau diserahkan ke pihak lain untuk dilanjutkan.||Until full payment is completed, all copyright over drafts, designs, 3D assets, and code remains with me (Muh Rayhan S). Unpaid or rejected drafts may not be used, published, or handed to third parties to continue.",
-        "Setelah pelunasan penuh, klien menerima hak pakai atas hasil akhir sesuai perjanjian (penggunaan pribadi atau komersial). Penyerahan file mentah atau file sumber yang dapat diedit (.fig, .cdr, .psd, .blend, .rbxl, atau source code penuh) hanya diberikan apabila tercantum eksplisit di kesepakatan awal (dengan atau tanpa biaya tambahan yang disepakati).||Upon full payment, the client receives usage rights to the final deliverables as agreed (personal or commercial). Editable source files (.fig, .cdr, .psd, .blend, .rbxl, or full source code) are transferred only if explicitly included in the initial agreement.",
-        "Saya tetap berhak menampilkan hasil karya yang telah selesai di portofolio dan media sosial saya sebagai bukti karya, kecuali ada kesepakatan kerahasiaan (NDA) tertulis sebelum proyek dimulai.||I retain the right to showcase completed work in my portfolio and social channels as proof of work, unless a written NDA is agreed before the project starts.",
+        "Sebelum pembayaran lunas, seluruh hak cipta atas draf, desain, aset 3D, dan kode tetap menjadi milik saya (Muh Rayhan S). Draf atau pratinjau yang ditolak maupun belum dibayar tidak boleh digunakan, dipublikasikan, atau diserahkan kepada pihak lain untuk dilanjutkan.||Until payment is complete, all copyright in drafts, designs, 3D assets, and code remains with me (Muh Rayhan S). Rejected or unpaid drafts and previews may not be used, published, or handed to third parties to continue.",
+        "Setelah pelunasan penuh, klien menerima hak pakai atas hasil akhir sesuai perjanjian (penggunaan pribadi atau komersial). File mentah atau file sumber yang dapat diedit (.fig, .cdr, .psd, .blend, .rbxl, atau kode sumber lengkap) hanya diserahkan jika disebutkan jelas dalam kesepakatan awal, dengan atau tanpa biaya tambahan sesuai kesepakatan.||After full payment, the client receives usage rights to the final deliverables as agreed (personal or commercial). Editable source files (.fig, .cdr, .psd, .blend, .rbxl, or full source code) are transferred only if explicitly included in the initial agreement, with or without an additional fee as agreed.",
+        "Saya tetap berhak menampilkan karya yang sudah selesai di portofolio dan media sosial sebagai bukti kerja, kecuali kedua pihak menyepakati NDA tertulis sebelum proyek dimulai.||I may still showcase completed work in my portfolio and on social media as proof of work, unless a written NDA is agreed before the project starts.",
       ],
     },
     {
-      heading: "6. Proyek open source dan batasan garansi||6. Open-source projects and no warranty",
+      heading: "Proyek open source dan batasan garansi||Open-source projects and warranty limits",
       paragraphs: [
-        "Proyek publik di {github} dirilis di bawah {license} kecuali berkas LICENSE di repository terkait menyatakan lain. Versi demo yang dijalankan secara publik tetap tunduk pada ketentuan halaman ini dan {privacy}.||Public projects at {github} are governed by the {license} unless a repository's own LICENSE file states otherwise. Hosted demos remain subject to these terms and the {privacy}.",
-        "Proyek pribadi dan kode open source disediakan apa adanya (\"as is\") tanpa jaminan uptime, pemeliharaan jangka panjang, atau kesesuaian untuk kebutuhan tertentu. Untuk proyek klien, perbaikan bug teknis dari kode atau file yang saya serahkan ditangani dalam masa garansi singkat yang disepakati setelah serah terima, dan tidak mencakup kerusakan akibat modifikasi oleh pihak ketiga, pembaruan platform eksternal, atau penambahan fitur baru.||Personal projects and open-source code are provided \"as is\" without warranties of uptime, long-term support, or fitness for a particular purpose. For client projects, technical bug fixes in delivered files are handled within an agreed short post-handover window and exclude issues caused by third-party edits, external platform updates, or new feature requests.",
+        "Proyek publik di {github} dirilis di bawah {license}, kecuali berkas LICENSE pada repository terkait menyatakan lain. Demo yang dijalankan secara publik tetap tunduk pada ketentuan ini dan {privacy}.||Public projects at {github} are released under the {license} unless a repository's own LICENSE file says otherwise. Publicly hosted demos remain subject to these terms and the {privacy}.",
+        "Proyek pribadi dan kode open source disediakan apa adanya (\"as is\"), tanpa jaminan uptime, dukungan jangka panjang, atau kesesuaian untuk kebutuhan tertentu. Untuk proyek klien, perbaikan bug teknis pada file yang saya serahkan ditangani selama masa garansi singkat yang disepakati setelah serah terima. Garansi ini tidak mencakup kerusakan akibat perubahan oleh pihak ketiga, pembaruan platform eksternal, atau permintaan fitur baru.||Personal projects and open-source code are provided \"as is\", without any warranty of uptime, long-term support, or fitness for a particular purpose. For client projects, technical bugs in delivered files are fixed within a short warranty period agreed at handover. This warranty excludes issues caused by third-party changes, external platform updates, or new feature requests.",
       ],
     },
     {
-      heading: "7. Layanan pihak ketiga dan batas tanggung jawab||7. Third-party services and limitation of liability",
+      heading: "Layanan pihak ketiga dan batas tanggung jawab||Third-party services and limitation of liability",
       paragraphs: [
-        "Proyek perangkat lunak dan game sering bergantung pada layanan pihak ketiga seperti hosting, domain, basis data, API eksternal, Roblox, atau toko aplikasi. Saya tidak bertanggung jawab atas gangguan layanan, perubahan biaya langganan, penghapusan akun, atau perubahan kebijakan dari pihak ketiga tersebut.||Software and game projects often rely on third-party services such as hosting, domains, databases, external APIs, Roblox, or app stores. I am not responsible for outages, pricing changes, account suspensions, or policy changes from those providers.",
-        "Sejauh diizinkan oleh hukum yang berlaku, total tanggung jawab saya atas klaim kerugian yang timbul dari situs atau proyek klien tidak akan melebihi jumlah biaya yang benar-benar telah dibayarkan klien untuk proyek tersebut.||To the fullest extent permitted by applicable law, my total liability for any claim arising from this site or a client project will not exceed the fees actually paid by the client for that specific project.",
+        "Proyek perangkat lunak dan game kerap bergantung pada layanan pihak ketiga, seperti hosting, domain, basis data, API eksternal, Roblox, atau toko aplikasi. Saya tidak bertanggung jawab atas gangguan layanan, perubahan harga langganan, penangguhan akun, atau perubahan kebijakan dari pihak ketiga tersebut.||Software and game projects often depend on third-party services such as hosting, domains, databases, external APIs, Roblox, or app stores. I am not responsible for outages, subscription price changes, account suspensions, or policy changes by those providers.",
+        "Sejauh diizinkan oleh hukum yang berlaku, total tanggung jawab saya atas klaim yang timbul dari situs ini atau proyek klien tidak melebihi biaya yang benar-benar telah dibayarkan klien untuk proyek tersebut.||To the fullest extent permitted by applicable law, my total liability for any claim arising from this site or a client project will not exceed the fees the client has actually paid for that project.",
       ],
     },
     {
-      heading: "8. Larangan penyalahgunaan dan materi klien||8. Acceptable use and client materials",
+      heading: "Penggunaan yang dilarang dan materi klien||Prohibited use and client materials",
       paragraphs: [
-        "Anda dilarang menggunakan situs, kode, maupun hasil desain saya untuk kegiatan yang melanggar hukum, penipuan, pelanggaran hak kekayaan intelektual pihak lain, atau mencoba mengganggu maupun mengeksploitasi infrastruktur situs.||You may not use this site, my code, or my designs for unlawful purposes, fraud, infringement of third-party intellectual property, or attempting to disrupt or exploit site infrastructure.",
-        "Setiap teks, foto, logo, font, atau aset lain yang diberikan klien untuk diolah menjadi tanggung jawab hukum penuh pihak klien dalam hal kepemilikan dan izin penggunaannya.||All text, photos, logos, fonts, or other assets supplied by a client for use in a project remain the legal responsibility of the client regarding ownership and licensing rights.",
+        "Anda dilarang memakai situs, kode, atau hasil desain saya untuk tujuan yang melanggar hukum, penipuan, pelanggaran hak kekayaan intelektual pihak lain, atau upaya mengganggu maupun mengeksploitasi infrastruktur situs.||You may not use this site, my code, or my designs for unlawful purposes, fraud, infringement of others' intellectual property, or attempts to disrupt or exploit the site's infrastructure.",
+        "Teks, foto, logo, font, dan aset lain yang Anda berikan untuk dikerjakan sepenuhnya menjadi tanggung jawab hukum Anda, termasuk soal kepemilikan dan izin penggunaannya.||Text, photos, logos, fonts, and any other assets you supply for a project remain your legal responsibility, including ownership and licensing.",
       ],
     },
     {
-      heading: "9. Hukum yang berlaku dan perubahan ketentuan||9. Governing law and changes",
+      heading: "Hukum yang berlaku dan perubahan ketentuan||Governing law and changes",
       paragraphs: [
-        "Ketentuan ini diatur dan ditafsirkan berdasarkan hukum yang berlaku di Republik Indonesia. Saya dapat memperbarui ketentuan ini sewaktu-waktu; tanggal pembaruan tertera di bagian atas halaman dan berlaku untuk penggunaan atau kesepakatan baru setelahnya.||These terms are governed by and construed under the laws of the Republic of Indonesia. I may update these terms at any time; the latest revision date is listed at the top of the page and applies to subsequent use or new agreements.",
+        "Ketentuan ini diatur dan ditafsirkan berdasarkan hukum Republik Indonesia. Saya dapat memperbarui ketentuan ini sewaktu-waktu. Tanggal pembaruan terakhir tertera di bagian atas halaman, dan perubahan berlaku untuk penggunaan atau kesepakatan baru setelahnya.||These terms are governed by and interpreted under the laws of the Republic of Indonesia. I may update them at any time. The latest revision date appears at the top of this page, and changes apply to later use and new agreements.",
       ],
     },
     {
-      heading: "10. Kontak||10. Contact",
+      heading: "Kontak||Contact",
       paragraphs: [
-        "Untuk pertanyaan terkait ketentuan ini atau sebelum memulai kesepakatan kerja, hubungi saya melalui:||For questions about these terms or before starting a project agreement, contact me at:",
+        "Untuk pertanyaan tentang ketentuan ini atau sebelum memulai kerja sama, hubungi saya melalui:||For questions about these terms, or before starting a project, contact me via:",
       ],
       bullets: [
-        "Email langsung ke {email}||Direct email to {email}",
-        "Bagian Kontak di halaman utama ({contact})||The Contact section on the home page ({contact})",
-        "Repository publik di {github}||Public repositories on {github}",
+        "Email langsung ke {email}||Email me directly at {email}",
+        "Bagian {contact} di beranda||The {contact} section on the home page",
+        "Repository publik di {github}||Public repositories at {github}",
       ],
     },
   ],

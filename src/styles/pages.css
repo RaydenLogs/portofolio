@@ -10,7 +10,7 @@ body.subpage section{display:block;padding:0;border-top:0}
 .page-head h1::before{content:"❯ ";color:var(--mut);font-weight:500}
 .page-meta{margin-top:10px;font-size:12px;color:var(--mut)}
 .page-meta::before{content:"// "}
-.page-lead{margin-top:14px;max-width:68ch;color:var(--mut);font-size:14px;line-height:1.75}
+.page-lead{margin-top:14px;color:var(--mut);font-size:14px;line-height:1.75;overflow-wrap:anywhere}
 .page-lead a,.prose-sec a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .page-lead a:hover,.prose-sec a:hover{opacity:.8}
 .page-body{padding:36px 0 72px}
@@ -22,17 +22,17 @@ body.subpage section{display:block;padding:0;border-top:0}
 .doc-file .ico{width:15px;height:15px;color:var(--mut)}
 .doc-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .doc-actions .btn{min-height:36px}
-.doc-frame{padding:22px;background:color-mix(in srgb,var(--bg) 75%,transparent)}
-.resume-sheet{max-width:860px;margin-inline:auto;background:var(--cs);border:1px solid var(--line);border-radius:6px;padding:34px 36px;display:grid;gap:26px}
+.doc-frame{padding:20px;background:color-mix(in srgb,var(--bg) 75%,transparent)}
+.resume-sheet{width:100%;background:var(--cs);border:1px solid var(--line);border-radius:6px;padding:32px 36px;display:grid;gap:26px}
 .resume-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .resume-name{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--fg)}
 .resume-sub{margin-top:4px;font-size:12px;color:var(--mut)}
-.resume-links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut)}
-.resume-links a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
-.resume-block{display:grid;gap:12px}
+.resume-links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);min-width:0}
+.resume-links a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.resume-block{display:grid;gap:12px;min-width:0}
 .resume-block h2{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);padding-bottom:6px;border-bottom:1px solid var(--line)}
 .resume-block h2::before{content:none}
-.resume-copy{color:var(--mut);font-size:13px;line-height:1.75;max-width:78ch}
+.resume-copy{color:var(--mut);font-size:13px;line-height:1.75;overflow-wrap:anywhere}
 .resume-skills{display:grid;gap:8px}
 .resume-skill-row{display:grid;grid-template-columns:190px 1fr;gap:8px 16px;font-size:12px}
 .resume-skill-row strong{color:var(--fg);font-weight:700}
@@ -48,21 +48,9 @@ body.subpage section{display:block;padding:0;border-top:0}
 .resume-item .pts li{font-size:13px}
 .resume-tags{font-size:11px;color:var(--mut)}
 
-/* Halaman teks hukum & lisensi. */
-.legal-wrap{max-width:68ch}
-.legal-sep{border:0;border-top:1px solid var(--line);margin:28px 0}
-.legal-card{border:1px solid var(--gbd);background:var(--card);border-radius:8px;padding:24px 26px;display:grid;gap:14px;margin-bottom:28px}
-.legal-card h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
-.legal-card h2::before{content:none}
-.legal-copy{font-size:12px;color:var(--fg)}
-.legal-card p{font-size:13px;line-height:1.75;color:var(--mut)}
-.code-pill{display:inline-block;padding:1px 6px;border:1px solid var(--gbd);border-radius:4px;background:var(--cs);color:var(--fg);font-size:12px}
-.prose-stack{display:grid;gap:30px}
-.prose-sec{display:grid;gap:10px}
-.prose-sec h2{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--fg)}
-.prose-sec h2::before{content:none}
-.prose-sec p{color:var(--mut);font-size:13.5px;line-height:1.8}
-.legal-note{margin-top:24px;color:var(--mut);font-size:13px;line-height:1.75}
+@media(max-width:1100px){
+  .resume-sheet{padding:26px 24px}
+}
 
 @media(max-width:700px){
   .page-head{padding:26px 0 22px}
@@ -72,7 +60,97 @@ body.subpage section{display:block;padding:0;border-top:0}
   .resume-skill-row{grid-template-columns:1fr;gap:2px}
   .doc-actions{width:100%}
   .doc-actions .btn{flex:1;justify-content:center;min-height:44px}
-  .legal-card{padding:18px}
+}
+
+/* Halaman hukum: Lisensi, Privasi, Ketentuan. */
+body.subpage ul.pts li{max-width:none;overflow-wrap:anywhere}
+.page-meta{display:inline-block;padding:3px 10px;border:1px solid var(--line);border-radius:999px}
+.page-meta::before{content:none}
+.page-lead{max-width:76ch}
+
+.doc-tabs{display:inline-flex;gap:4px;padding:4px;margin-bottom:28px;border:1px solid var(--gbd);border-radius:8px;background:var(--card);max-width:100%}
+.doc-tabs a,.doc-tabs span{display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:5px;font-size:12px;color:var(--mut);transition:.15s;white-space:nowrap}
+.doc-tabs a:hover{color:var(--fg)}
+.doc-tabs .on{background:var(--inv);color:var(--on);font-weight:500}
+
+.glance-label{margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.glance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.glance-card{display:grid;align-content:start;gap:6px;padding:16px 18px;border:1px solid var(--gbd);border-radius:8px;background:var(--card);box-shadow:var(--gsh)}
+.glance-card strong{font-size:13px;font-weight:700;color:var(--fg);line-height:1.5}
+.glance-card p{font-size:12px;line-height:1.7;color:var(--mut);overflow-wrap:anywhere}
+.doc-glance{margin-bottom:44px}
+
+.doc-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start}
+.doc-main{display:grid;gap:36px;min-width:0;max-width:760px}
+
+.toc{position:sticky;top:calc(56px + env(safe-area-inset-top,0px) + 20px);min-width:0}
+.toc-title{margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.toc-toggle{display:none}
+.toc ol{list-style:none;padding:0;display:grid;border-left:1px solid var(--line)}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:12px;line-height:1.5;color:var(--mut);overflow-wrap:anywhere;transition:color .15s,border-color .15s}
+.toc a span{flex:none;font-size:11px;color:var(--dim)}
+.toc a:hover{color:var(--fg)}
+.toc a.on{color:var(--fg);border-left-color:var(--fg)}
+.toc a.on span{color:var(--fg)}
+
+body.subpage .doc-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:36px;border-bottom:1px solid var(--line);scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
+body.subpage .doc-sec:last-of-type{border-bottom:0;padding-bottom:0}
+.doc-sec h2{display:flex;align-items:baseline;gap:12px;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--fg)}
+.doc-sec h2::before{content:none}
+.sec-no{flex:none;font-size:12px;font-weight:500;letter-spacing:0;color:var(--mut)}
+.doc-sec p{color:var(--mut);font-size:13.5px;line-height:1.85;overflow-wrap:anywhere}
+.doc-sec a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.doc-sec a:hover{opacity:.8}
+.doc-sec ul.pts li{font-size:13.5px;line-height:1.85}
+.code-pill{display:inline-block;padding:1px 6px;border:1px solid var(--gbd);border-radius:4px;background:var(--cs);color:var(--fg);font-size:12px}
+
+.mit-box{border:1px solid var(--gbd);border-radius:8px;background:var(--card);overflow:hidden}
+.mit-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--fg) 3%,transparent)}
+.mit-bar .doc-file{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--fg)}
+.mit-bar .doc-file .ico{width:15px;height:15px;color:var(--mut)}
+.mit-bar .btn{min-height:36px;padding:4px 12px;font-size:12px}
+.mit-body{display:grid;gap:14px;padding:20px 22px}
+.doc-sec .mit-body p{font-size:12.5px;line-height:1.8}
+.doc-sec .mit-body .mit-copy{color:var(--fg)}
+
+.to-top{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-size:12px;color:var(--mut)}
+.doc-sec a.to-top,.to-top{text-decoration:none}
+.to-top:hover{color:var(--fg)}
+
+@media(max-width:1100px){
+  .doc-layout{gap:40px}
+}
+
+/* Di bawah 960px daftar isi menjadi kartu lipat di atas konten. */
+@media(max-width:960px){
+  .doc-layout{grid-template-columns:minmax(0,1fr);gap:28px}
+  .toc{position:static;border:1px solid var(--gbd);border-radius:8px;background:var(--card)}
+  .toc-title{display:none}
+  .toc-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 16px;font-size:12px;font-weight:700;color:var(--fg);text-align:left}
+  .toc-toggle>span:first-child{flex:1}
+  .toc-n{padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-weight:400;color:var(--mut)}
+  .toc-toggle .ico{width:16px;height:16px;color:var(--mut);transition:transform .2s}
+  .toc.open .toc-toggle .ico{transform:rotate(180deg)}
+  .toc ol{display:none;border-left:0;border-top:1px solid var(--line);padding:6px 8px 10px}
+  .toc.open ol{display:grid}
+  .toc a{min-height:44px;align-items:center;padding:0 10px;margin:0;border-left:0;border-radius:5px}
+  .toc a.on{background:color-mix(in srgb,var(--fg) 6%,transparent)}
+}
+
+@media(max-width:700px){
+  .page-head{padding:26px 0 22px}
+  .page-body{padding:26px 0 56px}
+  .doc-tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin-bottom:22px}
+  .doc-tabs a,.doc-tabs span{padding:0 6px;min-height:44px}
+  .glance-grid{grid-template-columns:1fr}
+  .glance-card{padding:14px 16px}
+  .doc-glance{margin-bottom:28px}
+  .doc-main{gap:28px}
+  body.subpage .doc-sec{padding-bottom:28px}
+  .doc-sec h2{font-size:16px;gap:10px}
+  .doc-sec p,.doc-sec ul.pts li{font-size:13px}
+  .mit-bar{padding:8px 12px}
+  .mit-body{padding:16px 14px}
 }
 
 @media print{
@@ -86,4 +164,12 @@ body.subpage section{display:block;padding:0;border-top:0}
   .resume-name,.resume-block h2,.resume-skill-row strong,.resume-item-head strong,.resume-links a{color:#111!important}
   .resume-sub,.resume-copy,.resume-skill-row span,.resume-item-head strong span,.resume-item-head time,.resume-item-type,.resume-item .pts li,.resume-tags{color:#444!important}
   .resume-block,.resume-item{break-inside:avoid}
+  body.subpage:not([data-page="resume"]) .page-head{display:block!important;padding:0 0 12px;border:0}
+  body.subpage:not([data-page="resume"]) .page-lead{max-width:none}
+  .toc,.doc-tabs,.doc-glance,.to-top,.mit-bar .btn{display:none!important}
+  .doc-layout{display:block}
+  body.subpage .doc-sec{break-inside:avoid;border-color:#ccc!important}
+  .doc-sec h2,.page-head h1,.glance-card strong,.doc-sec a{color:#111!important}
+  .doc-sec p,.doc-sec li,.page-lead,.page-meta,.sec-no{color:#333!important}
+  .mit-box{border:1px solid #ccc!important;background:#fff!important}
 }
