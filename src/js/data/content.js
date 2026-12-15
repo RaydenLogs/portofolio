@@ -234,43 +234,43 @@ export const freebies = [
 
 export const quotes = [
   [
-    "Kode yang jalan hanyalah pembuka.||Working code is only the opening.",
-    "Kode yang rapi adalah akhirnya.||Clean code is the ending.",
+    "Kode yang jalan hanyalah pembuka||Working code is only the opening",
+    "Kode yang rapi adalah akhirnya||Clean code is the ending",
   ],
   [
-    "Mulai dari yang kecil.||Start small.",
-    "Yang besar menyusul.||The big follows.",
+    "Mulai dari yang kecil||Start small",
+    "Yang besar menyusul||The big follows",
   ],
   [
-    "Rapikan hari ini.||Tidy up today.",
-    "Masa depan bertepuk tangan diam-diam.||The future applauds quietly.",
+    "Rapikan hari ini||Tidy up today",
+    "Masa depan akan bertepuk tangan||The future will applaud",
   ],
   [
-    "Pixel yang dirapikan tak terlihat.||The polished pixel goes unseen.",
-    "Kualitasnya tetap terasa.||Its quality is still felt.",
+    "Pixel yang dirapikan tak terlihat||The polished pixel goes unseen",
+    "Kualitasnya tetap terasa||Its quality is still felt",
   ],
   [
-    "Karya terbaik lahir dalam sunyi.||The best work is born in silence.",
-    "Tepuk tangan datang di akhir.||Applause comes at the end.",
+    "Karya terbaik lahir dalam sunyi||The best work is born in silence",
+    "Tepuk tangan datang di akhir||Applause comes at the end",
   ],
   [
-    "Tak perlu sempurna.||No need to be perfect.",
-    "Tirai belum turun.||The curtain hasn’t fallen.",
+    "Semua berawal dari||It all starts with",
+    "'Hello World'||'Hello World'",
   ],
   [
-    "Sunyi bukan sia-sia.||Silence is not in vain.",
-    "Legenda bekerja tanpa penonton.||Legends work without an audience.",
+    "Sunyi bukanlah sia-sia||Silence is not in vain",
+    "Legenda bekerja tanpa penonton||Legends work without an audience",
   ],
   [
-    "Satu commit, satu desain.||One commit, one design.",
-    "Frame demi frame.||Frame by frame.",
+    "Visual tidak pernah bersuara||Visuals never make a sound",
+    "Maknanya sampai tanpa bicara||The meaning lands without words",
   ],
   [
-    "Bug tuntas tanpa saksi.||A bug squashed, no witness.",
-    "Tetap kemenangan.||Still a victory.",
+    "Kode bersih butuh waktu||Clean code takes time",
+    "Hasilnya bicara sendiri||The result speaks for itself",
   ],
   [
-    "Mereka melihat karyaku.||They see my work.",
-    "Tanpa tahu siapa pembuatnya.||Without knowing who made it.",
+    "Mereka melihat karyaku||They see my work",
+    "Tanpa tahu siapa pembuatnya||Without knowing who made it",
   ],
 ];
