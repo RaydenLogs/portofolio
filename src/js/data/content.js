@@ -217,6 +217,23 @@ export const designs = [
 // Gratis digunakan langsung. Format sama dengan projects, ditambah lencana GRATIS.
 export const freebies = [
   {
+    title: "Wi-Fi QR Card Generator||Wi-Fi QR Card Generator",
+    desc: "Generator kartu QR Wi-Fi interaktif 3D berbasis client-side yang mendukung cetak ukuran A6 serta ekspor PNG, JPG, dan PDF.||Instant, 100% client-side, 3D interactive Wi-Fi QR card generator for printable ISO A6 cards and PNG/JPG/PDF exports.",
+    tools: [
+      ["HTML", "html5"],
+      ["CSS", "css"],
+      ["Tailwind CSS", "tailwind"],
+      ["Alpine.js", "alpinejs"],
+      ["Javascript", "javascript"],
+    ],
+    file: "raydenlogs.github.io/wifi-qr-card-generator",
+    links: [
+      ["Live Demo", "https://raydenlogs.github.io/wifi-qr-card-generator/"],
+      ["GitHub", "https://github.com/RaydenLogs/wifi-qr-card-generator"],
+    ],
+    media: "assets/free/wifi-qr-card-generator.png",
+  },
+  {
     title: "Template Postingan Quotes||Quotes Post Templates",
     desc: "Template desain gratis untuk postingan quotes Instagram, siap diedit.||Free, ready-to-edit templates for Instagram quotes post.",
     tools: [

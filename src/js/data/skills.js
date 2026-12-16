@@ -9,7 +9,7 @@ export const languages = [
 ];
 export const software = [
   ["Visual Studio Code", "vscode"], ["IntelliJ IDEA", "intellij"], ["Android Studio", "androidstudio"], ["Godot", "godot"],
-  ["Roblox Studio", "roblox"], ["Flutter", "flutter"], ["Bootstrap", "bootstrap"], ["Git Bash", "git"], ["GitHub", "github"],
+  ["Roblox Studio", "roblox"], ["Flutter", "flutter"], ["Bootstrap", "bootstrap"], ["Tailwind", "tailwind"], ["Git Bash", "git"], ["GitHub", "github"],
   ["Arduino IDE", "arduino"], ["Beekeeper Studio", "beekeeper"], ["MariaDB", "mariadb"],
 ];
 export const design = [
