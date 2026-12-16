@@ -122,7 +122,7 @@ export const projects = [
       ["Blender", "blender"],
     ],
     file: "ngobrol.rbxl",
-    links: [["Roblox", "#"]],
+    links: [["Roblox", "https://www.roblox.com/games/96225850155652/NGOBROL"]],
     media: "assets/projects/ngobrol-roblox.png",
   },
   {
@@ -271,7 +271,7 @@ export const quotes = [
   ],
   [
     "Kode bisa minta ke AI||You can ask AI for code",
-    "Nalar tidak bisa di-generate||Reasoning can't be generated"
+    "Nalar tidak bisa digenerate||Reasoning can't be generated"
   ],
   [
     "AI hanya menggantikan tenaga||AI only replaces the effort",
