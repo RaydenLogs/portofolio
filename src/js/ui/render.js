@@ -1,6 +1,6 @@
 import { $, $$ } from "../lib/dom.js";
 import { t } from "../i18n.js";
-import { about, loves, jobs, projects, models3d, designs, freebies } from "../data/content.js";
+import { about, jobs, projects, models3d, designs, freebies } from "../data/content.js";
 import { languages, software, design } from "../data/skills.js";
 import { heroSocials, contactSocials } from "../data/socials.js";
 import { hasLink } from "../lib/links.js";
@@ -31,17 +31,6 @@ export function render() {
   $("#s2").innerHTML = software.map(pill).join("");
   $("#s3").innerHTML = design.map(pill).join("");
   $("#about").innerHTML = about.map((x) => `<li>${t(x)}</li>`).join("");
-
-  $("#loves").innerHTML = loves.map((l, i) => `<button class="tab" aria-expanded="false" data-i="${i}">${t(l[0])}<i>›</i></button>`).join("");
-  $("#lovep").innerHTML = `<div class="panel"><div><div class="in"><ul class="pts"></ul></div></div></div>`;
-  $$("#loves .tab").forEach((b) => (b.onclick = () => {
-    const panel = $("#lovep .panel"), wasOpen = b.getAttribute("aria-expanded") === "true";
-    $$("#loves .tab").forEach((x) => x.setAttribute("aria-expanded", "false"));
-    if (wasOpen) return panel.classList.remove("open");
-    b.setAttribute("aria-expanded", "true");
-    $("#lovep ul").innerHTML = loves[b.dataset.i][1].map((x) => `<li>${t(x)}</li>`).join("");
-    panel.classList.add("open");
-  }));
 
   const chevron = `<svg class="job-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
   $("#jobs").innerHTML = jobs.length

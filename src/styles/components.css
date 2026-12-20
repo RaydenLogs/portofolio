@@ -183,33 +183,6 @@ ul.pts b {
 #about li:first-child {
   border-top: 1px solid var(--line);
 }
-.tabs {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.tab {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  padding: 10px 16px;
-  border-radius: 6px;
-  transition: 0.15s;
-}
-.tab:hover,
-.tab[aria-expanded="true"] {
-  border-color: var(--fg);
-}
-.tab i {
-  color: var(--mut);
-  font-style: normal;
-  transition: transform 0.2s;
-}
-.tab[aria-expanded="true"] i {
-  transform: rotate(90deg);
-}
 .panel {
   display: grid;
   grid-template-rows: 0fr;

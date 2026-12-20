@@ -17,26 +17,6 @@ export const about = [
   "Sebagai <b>Rayden Viz</b>, saya mengerjakan desain grafis dan UI/UX: logo, banner, poster, dan desain aplikasi di Figma. Saya juga membuat model 3D di Blender dan sedang belajar editing video.||As <b>Rayden Viz</b>, I work on graphic design and UI/UX: logos, banners, posters, and app designs in Figma. I also make 3D models in Blender and am learning video editing.",
 ];
 
-// Hal yang saya suka. Format: [judul tab, [isi]].
-export const loves = [
-  [
-    "Hal yang layak dibagikan||Things worth sharing",
-    [
-      "Proyek sederhana yang memudahkan keseharian||Simple projects that make daily life easier",
-      "Sistem game yang rapi dan mudah diubah||Clean game systems that are easy to change",
-      "Musik saat ngoding||Music while coding",
-    ],
-  ],
-  [
-    "Hal yang tak ingin hilang||Things I don’t want to lose",
-    [
-      "Aset desain yang sudah dibuat||Design assets I’ve already made",
-      "Cuplikan kode lama yang masih berguna||Old code snippets that are still useful",
-      "Proyek yang belum selesai||Unfinished projects",
-    ],
-  ],
-];
-
 // Jejak. Format: { role, place, period, points: [teks], tags: [teks] }.
 export const jobs = [
   {
@@ -229,7 +209,7 @@ export const freebies = [
     ],
     file: "raydenlogs.github.io/wifi-qr-card-generator",
     links: [
-      ["Live Demo", "https://raydenlogs.github.io/wifi-qr-card-generator/"],
+      ["Visit", "https://raydenlogs.github.io/wifi-qr-card-generator/"],
       ["GitHub", "https://github.com/RaydenLogs/wifi-qr-card-generator"],
     ],
     media: "assets/free/wifi-qr-card-generator.png",
