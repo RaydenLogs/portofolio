@@ -1,8 +1,28 @@
 import { $, $$ } from "./lib/dom.js";
 
 // Teks dua bahasa: "Indonesia||English".
+const LANG_KEY = "lg";
+const ID_ZONES = new Set(["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura", "Asia/Ujung_Pandang"]);
 let lang = "id";
 const subs = [];
+
+const savedLang = () => {
+  try {
+    const v = localStorage.getItem(LANG_KEY);
+    return v === "id" || v === "en" ? v : null;
+  } catch {
+    return null;
+  }
+};
+
+// Lokasi diperkirakan dari zona waktu perangkat, lalu locale sebagai cadangan.
+const detectLang = () => {
+  try {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (zone) return ID_ZONES.has(zone) ? "id" : "en";
+  } catch {}
+  return /^id(?:[-_]|$)/i.test(navigator.language || "") ? "id" : "en";
+};
 
 export const getLang = () => lang;
 export const t = (s) => { const p = s.split("||"); return lang === "en" && p[1] !== undefined ? p[1] : p[0]; };
@@ -18,12 +38,12 @@ function apply() {
 
 export function setLang(l, save = true) {
   lang = l;
-  if (save) try { localStorage.setItem("lg", l); } catch {}
+  if (save) try { localStorage.setItem(LANG_KEY, l); } catch {}
   apply();
 }
 
 export function initLang() {
-  try { if (localStorage.getItem("lg") === "en") lang = "en"; } catch {}
+  lang = savedLang() || detectLang();
   $("#lg").onclick = () => setLang(lang === "id" ? "en" : "id");
   apply();
 }
