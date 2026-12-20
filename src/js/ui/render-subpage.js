@@ -4,7 +4,8 @@ import { EMAIL, GITHUB_URL, RESUME_URL, TRAKTEER_URL } from "../config.js";
 import { hasLink } from "../lib/links.js";
 import { contactSocials } from "../data/socials.js";
 import { ic } from "./icons.js";
-import { pageTitles, resumePage, licensePage, privacyPage, termsPage } from "../data/pages.js";
+import { workCard, linkCard } from "./cards.js";
+import { pageTitles, categoryOrder, categoryPages, resumePage, licensePage, privacyPage, termsPage } from "../data/pages.js";
 
 const copyIcon = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>`;
 const chevIcon = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
@@ -130,6 +131,28 @@ const mitBlock = (m) => `
     </div>
   </figure>`;
 
+function renderCategory(slug, root) {
+  const data = categoryPages[slug];
+  const tabs = categoryOrder.map((key) => {
+    const item = categoryPages[key];
+    return key === slug
+      ? `<span aria-current="page">${t(item.label)}</span>`
+      : `<a href="${root}${key}/">${t(item.label)}</a>`;
+  }).join("");
+
+  const cards = data.items.length
+    ? `<div class="grid${data.layout === "posts" ? " posts" : ""}">${data.items.map((p) => (data.card === "design" ? linkCard(p, root) : workCard(p, data.free, root))).join("")}</div>`
+    : `<div class="cat-empty"><p>${t("Belum ada karya di kategori ini.||No work in this category yet.")}</p><a class="btn" href="${root}#${data.anchor}">${t("Kembali ke beranda||Back to home")}</a></div>`;
+
+  return {
+    crumb: t(data.crumb),
+    title: t(data.title),
+    updated: "",
+    lead: t(data.lead),
+    body: `<nav class="cat-bar" aria-label="${t("Kategori karya||Work categories")}"><div class="cat-tabs">${tabs}</div></nav><h2 class="sr-only">${t("Daftar karya||List of work")}</h2>${cards}`,
+  };
+}
+
 function renderDoc(data, page, root) {
   const secs = data.sections;
   const id = (i) => `${page}-${i + 1}`;
@@ -244,6 +267,7 @@ export function renderSubpage() {
 
   let view;
   if (page === "resume") view = renderResume(root);
+  else if (categoryPages[page]) view = renderCategory(page, root);
   else if (page === "license") view = renderDoc(licensePage, page, root);
   else if (page === "privacy") view = renderDoc(privacyPage, page, root);
   else view = renderDoc(termsPage, page, root);
@@ -255,6 +279,9 @@ export function renderSubpage() {
   meta.textContent = view.updated;
   $("#pageLead").innerHTML = view.lead;
   $("#pageBody").innerHTML = view.body;
+
+  // Media yang gagal dimuat dihapus agar placeholder tampil lagi.
+  $$("#pageBody .card .slot > :is(img,video)").forEach((el) => el.addEventListener("error", () => el.remove(), { once: true }));
 
   const printBtn = $("#printResume");
   if (printBtn) printBtn.onclick = () => window.print();

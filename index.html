@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Rayden Logs — Portfolio</title>
+  <title>Rayden Logs · Portfolio</title>
   <meta name="claude:search"
     content="Website portfolio personal bergaya terminal monokrom untuk Rayden Logs (developer) dan Rayden Viz (desainer grafis). Dua bahasa (Indonesia dan English), tema gelap/terang dengan animasi gelombang, kartu efek glass, daftar bahasa pemrograman dan software, proyek, desain, tulisan, kontak, kursor kustom, background titik bergelombang, dan menu section Ctrl+K.">
   <script>try { var a = localStorage.getItem("th"); if (a) document.documentElement.dataset.theme = a; var b = localStorage.getItem("lg"); if (b) document.documentElement.lang = b } catch (e) { }</script>
@@ -67,8 +67,8 @@
     <div class="hero">
       <!-- Banner: media dari BANNER_MEDIA (config.js). Gagal dimuat = animasi rain di canvas. -->
       <figure class="slot banner" id="banner" data-label="16:9">
-        <img id="bannerImage" alt="" aria-hidden="true" hidden>
-        <video id="bannerVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture
+        <img id="bannerImage" alt="" aria-hidden="true" width="16" height="9" hidden>
+        <video id="bannerVideo" width="16" height="9" autoplay muted loop playsinline preload="auto" disablepictureinpicture
           aria-hidden="true" tabindex="-1"></video>
         <canvas id="bannerFx" aria-hidden="true" hidden></canvas>
         <figcaption class="qt"><span class="q1"></span><b class="q2"></b><i class="caret">▍</i></figcaption>
@@ -136,26 +136,38 @@
           data-t="developer · Rayden Logs||developer · Rayden Logs"></small></h2>
       <div>
         <div class="grid" id="projects"></div>
-        <p style="margin-top:18px"><a class="more" href="#" data-t="lihat semua proyek ↗||view all projects ↗"></a></p>
+        <p class="more-row"><a class="btn more-btn" href="projects/"
+            data-t="Lihat semua proyek||View all projects"></a></p>
       </div>
     </section>
 
     <section id="model3d">
       <h2><span data-t="Model 3D Buatan Saya||3D Models I’ve Made"></span><small
           data-t="model 3D · Rayden Viz||3D models · Rayden Viz"></small></h2>
-      <div class="grid" id="models"></div>
+      <div>
+        <div class="grid" id="models"></div>
+        <p class="more-row"><a class="btn more-btn" href="models/" data-t="Lihat semua model 3D||View all 3D models"></a></p>
+      </div>
     </section>
 
     <section id="desain">
       <h2><span data-t="Desain Buatan Saya||Designs I’ve Made"></span><small
           data-t="desain grafis · Rayden Viz||graphic design · Rayden Viz"></small></h2>
-      <div class="grid posts" id="designs"></div>
+      <div>
+        <div class="grid posts" id="designs"></div>
+        <p class="more-row"><a class="btn more-btn" href="designs/"
+            data-t="Lihat semua desain||View all designs"></a></p>
+      </div>
     </section>
 
     <section id="gratis">
       <h2><span data-t="Gratis Digunakan Langsung||Free To Use"></span><small
           data-t="template &amp; proyek open source||templates &amp; open-source projects"></small></h2>
-      <div class="grid" id="free"></div>
+      <div>
+        <div class="grid" id="free"></div>
+        <p class="more-row"><a class="btn more-btn" href="freebies/"
+            data-t="Lihat semua item gratis||View all free items"></a></p>
+      </div>
     </section>
 
     <section id="kontak">

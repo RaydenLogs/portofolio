@@ -26,4 +26,4 @@ export const TIMEZONE = "Asia/Makassar";
  * Aturan penamaan: assets/README.md.
  */
 export const BANNER_MEDIA = "assets/banner/banner.mp4";
-export const AVATAR_IMAGE = "assets/avatar/avatar.jpg";
+export const AVATAR_IMAGE = "assets/avatar/avatar.jpeg";

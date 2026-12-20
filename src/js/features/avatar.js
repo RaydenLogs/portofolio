@@ -9,6 +9,8 @@ export function initAvatar() {
   $$(".avatar, #hdrAv").forEach((box) => {
     const img = new Image();
     img.alt = box.id === "hdrAv" ? "" : "Foto profil";
+    img.width = 1;
+    img.height = 1;
     img.decoding = "async";
     img.onload = () => box.append(img);
     img.src = src;

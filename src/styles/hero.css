@@ -14,6 +14,11 @@
 .qt .q1{display:block;color:#b0b0b0}.qt .q2{font-size:16px}
 .id{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;margin-top:24px}
 .avatar{width:clamp(176px,17vw,208px);aspect-ratio:1}
+/* Foto profil (hero dan header) hitam-putih, kembali berwarna saat dihover. */
+.avatar > img,.hav > img{filter:grayscale(1);transition:filter .3s ease}
+@media(hover:hover){
+.avatar:hover > img,.hav:hover > img{filter:grayscale(0)}
+}
 h1{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
 .role{color:var(--mut)}.meta{color:var(--mut);font-size:12px}
 .btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}

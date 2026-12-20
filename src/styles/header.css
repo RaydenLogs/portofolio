@@ -1,15 +1,95 @@
 /* Kontrol header. Resume tersembunyi sampai blok info hero lewat dari layar. */
-.rs{overflow:hidden;white-space:nowrap;max-width:140px;transition:max-width .35s ease,opacity .25s,margin .35s}
-.rs.off{max-width:0;opacity:0;margin-left:-12px;visibility:hidden;pointer-events:none;transition:max-width .35s ease,opacity .25s,margin .35s,visibility 0s .35s}
-.dn{gap:7px}.dn .ic{width:15px;height:15px}#donateIc{display:inline-flex}
-.bar nav>.dn:hover{background:var(--inv);color:var(--on);border-color:var(--inv)}
+.rs {
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 140px;
+    transition: max-width .35s ease, opacity .25s, margin .35s
+}
+
+.rs.off {
+    max-width: 0;
+    opacity: 0;
+    margin-left: -12px;
+    visibility: hidden;
+    pointer-events: none;
+    transition: max-width .35s ease, opacity .25s, margin .35s, visibility 0s .35s
+}
+
+.dn {
+    gap: 7px
+}
+
+.dn .ic {
+    width: 15px;
+    height: 15px
+}
+
+#donateIc {
+    display: inline-flex
+}
+
+.bar nav>.dn:hover {
+    background: var(--inv);
+    color: var(--on);
+    border-color: var(--inv)
+}
+
 /* Foto profil dan GitHub di kiri header, muncul bersama Resume. */
-.bar{gap:10px}
-.hl{display:flex;align-items:center;gap:10px;min-width:0}
-.hl .logo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.hid{display:inline-flex;align-items:center;gap:8px;overflow:hidden;max-width:90px;opacity:1;transition:max-width .35s ease,opacity .25s,margin .35s,visibility 0s}
-.hid.off{max-width:0;opacity:0;margin-right:-10px;visibility:hidden;pointer-events:none;transition:max-width .35s ease,opacity .25s,margin .35s,visibility 0s .35s}
-.hav{width:30px;height:30px;flex:none;border-radius:8px}
-.slot.hav::before{content:none}
-.sw.gh{width:30px;padding:0;justify-content:center}
-.sw.gh .ic{width:16px;height:16px}
+.bar {
+    gap: 10px
+}
+
+.hl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0
+}
+
+.hl .logo {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0
+}
+
+.hid {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    max-width: 90px;
+    opacity: 1;
+    transition: max-width .35s ease, opacity .25s, margin .35s, visibility 0s
+}
+
+.hid.off {
+    max-width: 0;
+    opacity: 0;
+    margin-right: -10px;
+    visibility: hidden;
+    pointer-events: none;
+    transition: max-width .35s ease, opacity .25s, margin .35s, visibility 0s .35s
+}
+
+.hav {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 8px
+}
+
+.slot.hav::before {
+    content: none
+}
+
+.sw.gh {
+    width: 30px;
+    padding: 0;
+    justify-content: center
+}
+
+.sw.gh .ic {
+    width: 16px;
+    height: 16px
+}

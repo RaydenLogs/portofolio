@@ -1,6 +1,6 @@
 /*
  * Bundle CSS dan JS dari src/, lalu inline ke index.html dan subpage.html.
- * Output: dist/index.html, dist/{resume,license,privacy,terms}/index.html, dan dist/assets/.
+ * Output: dist/index.html, dist/{resume,license,privacy,terms,projects,models,designs,freebies}/index.html, dan dist/assets/.
  */
 import { build } from "esbuild";
 import { readFile, writeFile, mkdir, cp } from "node:fs/promises";
@@ -31,6 +31,10 @@ const subpages = [
   ["license", "Lisensi | Rayden Logs"],
   ["privacy", "Kebijakan Privasi | Rayden Logs"],
   ["terms", "Ketentuan Layanan | Rayden Logs"],
+  ["projects", "Semua Proyek | Rayden Logs"],
+  ["models", "Semua Model 3D | Rayden Logs"],
+  ["designs", "Semua Desain | Rayden Logs"],
+  ["freebies", "Item Gratis | Rayden Logs"],
 ];
 
 for (const [slug, title] of subpages) {

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Portfolio Rayden Logs / Rayden Viz — terminal monokrom, satu file HTML hasil build",
+  "description": "Portfolio Rayden Logs / Rayden Viz: terminal monokrom, satu file HTML hasil build",
   "scripts": {
     "icons": "node scripts/gen-icons.mjs",
     "build": "node build.mjs",

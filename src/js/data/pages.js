@@ -4,7 +4,7 @@
  * Anda bebas mengubah teks di file ini sesuai kebutuhan kerja sama.
  */
 import { EMAIL, GITHUB_URL, INSTAGRAM_URL, TIMEZONE } from "../config.js";
-import { jobs, projects } from "./content.js";
+import { jobs, projects, models3d, designs, freebies } from "./content.js";
 import { languages, software, design } from "./skills.js";
 
 export const pageTitles = {
@@ -12,6 +12,54 @@ export const pageTitles = {
   license: "Lisensi | Rayden Logs||License | Rayden Logs",
   privacy: "Kebijakan Privasi | Rayden Logs||Privacy Policy | Rayden Logs",
   terms: "Ketentuan Layanan | Rayden Logs||Terms of Service | Rayden Logs",
+  projects: "Semua Proyek | Rayden Logs||All Projects | Rayden Logs",
+  models: "Semua Model 3D | Rayden Logs||All 3D Models | Rayden Logs",
+  designs: "Semua Desain | Rayden Logs||All Designs | Rayden Logs",
+  freebies: "Item Gratis | Rayden Logs||Free Items | Rayden Logs",
+};
+
+// Halaman daftar semua kartu per kategori. Urutan tab mengikuti categoryOrder.
+export const categoryOrder = ["projects", "models", "designs", "freebies"];
+
+export const categoryPages = {
+  projects: {
+    label: "Proyek||Projects",
+    crumb: "Semua Proyek||All Projects",
+    title: "Semua Proyek||All Projects",
+    lead: "Semua proyek yang saya bangun sebagai developer, dari game sampai aplikasi dan website.||All the projects I’ve built as a developer, from games to apps and websites.",
+    items: projects,
+    card: "work",
+    anchor: "proyek",
+  },
+  models: {
+    label: "Model 3D||3D Models",
+    crumb: "Semua Model 3D||All 3D Models",
+    title: "Semua Model 3D||All 3D Models",
+    lead: "Semua model 3D yang saya buat di Blender.||All the 3D models I’ve made in Blender.",
+    items: models3d,
+    card: "work",
+    anchor: "model3d",
+  },
+  designs: {
+    label: "Desain||Designs",
+    crumb: "Semua Desain||All Designs",
+    title: "Semua Desain||All Designs",
+    lead: "Semua karya desain grafis dan UI/UX yang saya buat sebagai Rayden Viz.||All the graphic design and UI/UX work I’ve made as Rayden Viz.",
+    items: designs,
+    card: "design",
+    layout: "posts",
+    anchor: "desain",
+  },
+  freebies: {
+    label: "Gratis||Free",
+    crumb: "Item Gratis||Free Items",
+    title: "Item Gratis||Free Items",
+    lead: "Proyek dan template gratis yang bisa langsung Anda gunakan.||Free projects and templates you can use right away.",
+    items: freebies,
+    card: "work",
+    free: true,
+    anchor: "gratis",
+  },
 };
 
 export const resumePage = {
@@ -37,7 +85,7 @@ export const resumePage = {
   contactLine: {
     name: "Muh Rayhan S",
     aliases: "Rayden Logs (Developer) · Rayden Viz (Graphic Designer)",
-    location: "Majene, Sulawesi Barat||Majene, West Sulawesi",
+    location: "Majene, Sulawesi Barat, Indonesia||Majene, West Sulawesi, Indonesia",
     email: EMAIL,
     website: "https://raydenviz.my.id",
     github: GITHUB_URL,
