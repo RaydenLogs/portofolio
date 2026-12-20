@@ -13,14 +13,14 @@ export const about = [
   "Saya <b>Rayhan</b>, dikenal juga sebagai <b>Rayden Logs</b>. Saya developer dan mahasiswa Informatika. Saya membuat game dan aplikasi, dari sistem di balik layar sampai tampilan yang dipakai pengguna.||I’m <b>Rayhan</b>, also known as <b>Rayden Logs</b>. I’m a developer and an Informatics student. I build games and apps, from the systems behind the scenes to the interface people use.",
   "Saya membuat game di Roblox dan Godot. Proyek Roblox saya kerjakan sendirian atau bersama <b>@itsMeLioGT</b>, partner kerja saya di komunitas JosJis Studio dan Gameform. Di Godot, saya mengerjakan game sendirian atau bersama tim <b>Zonu Games</b> yang saya pimpin.||I make games in Roblox and Godot. On Roblox, I work on projects alone or with <b>@itsMeLioGT</b>, my project partner in the JosJis Studio and Gameform community. In Godot, I build games alone or with the <b>Zonu Games</b> team I lead.",
   "Di luar pembuatan game, saya membuat aplikasi mobile dengan Flutter/Dart, seperti <b>Kastok</b>. Saya juga membuat website dengan HTML, CSS, dan JavaScript. Di Universitas Sulawesi Barat, saya belajar Java, PHP, dan MySQL.||Beyond game development, I build mobile apps with Flutter/Dart, such as <b>Kastok</b>. I also build websites with HTML, CSS, and JavaScript. At Universitas Sulawesi Barat, I study Java, PHP, and MySQL.",
-  "Di kampus, saya juga anggota <b>UKM Robotika</b> Universitas Sulawesi Barat periode 2026–2027. Saya bergabung di divisi <b>Pemrograman dan AI</b>.||On campus, I’m also a member of <b>UKM Robotika</b>, the Robotics Student Activity Unit, for the 2026–2027 period. I’m in the <b>Programming and AI</b> division.",
+  "Di kampus, saya anggota <b>UKM Robotika</b> divisi <b>Pemrograman dan AI</b> periode 2026–2027. Sejak 2025, saya juga member <b>Informatics Study Club (ISC)</b>, organisasi Universitas Sulawesi Barat, di divisi Mobile. Di ISC saya fokus belajar Flutter dan Dart.||On campus, I’m a member of <b>UKM Robotika</b> in the <b>Programming and AI</b> division for 2026–2027. Since 2025, I’ve also been a member of the <b>Informatics Study Club (ISC)</b>, an organization at Universitas Sulawesi Barat, in the Mobile division. At ISC, I focus on learning Flutter and Dart.",
   "Sebagai <b>Rayden Viz</b>, saya mengerjakan desain grafis dan UI/UX: logo, banner, poster, dan desain aplikasi di Figma. Saya juga membuat model 3D di Blender dan sedang belajar editing video.||As <b>Rayden Viz</b>, I work on graphic design and UI/UX: logos, banners, posters, and app designs in Figma. I also make 3D models in Blender and am learning video editing.",
 ];
 
 // Jejak. Format: { role, place, period, points: [teks], tags: [teks] }.
 export const jobs = [
   {
-    role: "Roblox Developer",
+    role: "Game Developer",
     place: "JosJis Studio, Gameform Studio (Community)",
     type: "Pengembangan Komunitas||Community Development",
     period: "2025 – sekarang||2025 – present",
@@ -70,6 +70,26 @@ export const jobs = [
       "C",
       "C++",
     ],
+  },
+  {
+    role: "Informatics Study Club (ISC)",
+    place: "Universitas Sulawesi Barat",
+    type: "Organisasi Kampus||Campus Organization",
+    period: "2025 – sekarang||2025 – present",
+    points: [
+      "Anggota divisi Mobile sejak 2025. Saya fokus belajar Flutter dan bahasa Dart.||Member of the Mobile division since 2025. I focus on learning Flutter and the Dart language.",
+    ],
+    tags: ["Flutter", "Dart", "Mobile"],
+  },
+  {
+    role: "UKM Robotika",
+    place: "Universitas Sulawesi Barat",
+    type: "Organisasi Kampus||Campus Organization",
+    period: "2026 – 2027",
+    points: [
+      "Anggota UKM Robotika Universitas Sulawesi Barat periode 2026–2027 di divisi Pemrograman dan AI.||Member of UKM Robotika, the Robotics Student Activity Unit at Universitas Sulawesi Barat, for the 2026–2027 period, in the Programming and AI division.",
+    ],
+    tags: ["Pemrograman||Programming", "AI"],
   },
 ];
 
